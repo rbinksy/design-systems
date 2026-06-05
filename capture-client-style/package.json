@@ -11,6 +11,7 @@
     "test": "node --test",
     "gen": "node scripts/generate-css.mjs",
     "assemble": "node scripts/assemble-shell.mjs",
-    "check": "node scripts/check-extraction.mjs"
+    "check": "node scripts/check-extraction.mjs",
+    "package": "node scripts/package-client.mjs"
   }
 }

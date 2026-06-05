@@ -39,6 +39,18 @@ const PLACEHOLDER_FOOTER = `  <footer class="site-footer">
   </footer>`;
 
 /**
+ * The editable feature region. It sits BETWEEN the header and footer so the
+ * prototype renders in-context within the chrome. A reconstructed chromeHtml
+ * (Phase 3) supplies its own header → main → footer ordering; the placeholder
+ * default below interleaves this slot for the Phase-1/2 path.
+ */
+export const MAIN_SLOT = `  <main class="page-container">
+    <!-- ▼▼▼ BUILD THE FEATURE HERE — this is the only region you edit ▼▼▼ -->
+    <div id="prototype-slot"></div>
+    <!-- ▲▲▲ -->
+  </main>`;
+
+/**
  * Indent a multi-line CSS string by `pad` spaces so it nests cleanly inside the
  * template's <style> block.
  */
@@ -73,12 +85,14 @@ export function assembleShell({
 } = {}) {
   const template = readFileSync(TEMPLATE_PATH, "utf8");
 
-  // Phase 1 default: placeholder header + footer. A caller-supplied chromeHtml
-  // (Phase 3) replaces the whole body chrome region.
+  // Phase 1 default: placeholder header → main slot → footer, so the empty
+  // #prototype-slot renders in-context between the chrome regions. A
+  // caller-supplied chromeHtml (Phase 3) owns the whole body and supplies its
+  // own header → main → footer ordering.
   const bodyChrome =
     chromeHtml !== undefined
       ? chromeHtml
-      : `${PLACEHOLDER_CHROME}\n\n${PLACEHOLDER_FOOTER}`;
+      : `${PLACEHOLDER_CHROME}\n\n${MAIN_SLOT}\n\n${PLACEHOLDER_FOOTER}`;
 
   const replacements = {
     "{{CLIENT_NAME}}": clientName,
@@ -116,9 +130,12 @@ export function assembleShell({
  * - faviconDataUri: prefers a pre-computed `pack/favicon.datauri.txt`; else
  *   base64-encodes the captured raster (`pack/assets/favicon.png`, then
  *   `pack/favicon.png`) into a `data:image/png;base64,…` URI.
+ * - chromeHtml: the reconstructed header/footer fragment (Phase 3, Step 4) from
+ *   `pack/chrome.html`. Absent in Phase 1/2, so the placeholder chrome is used
+ *   (returned as `undefined`, NOT "", so assembleShell() falls back correctly).
  *
  * @param {string} packDir
- * @returns {{ fontFaces: string, faviconDataUri: string }}
+ * @returns {{ fontFaces: string, faviconDataUri: string, chromeHtml: string|undefined }}
  */
 export function loadPackAssets(packDir) {
   let fontFaces = "";
@@ -146,7 +163,16 @@ export function loadPackAssets(packDir) {
     }
   }
 
-  return { fontFaces, faviconDataUri };
+  // Reconstructed chrome (Phase 3). Left undefined when absent so assembleShell()
+  // falls back to the placeholder chrome rather than emitting an empty body.
+  let chromeHtml;
+  const chromePath = join(packDir, "chrome.html");
+  if (existsSync(chromePath)) {
+    const fragment = readFileSync(chromePath, "utf8").trim();
+    if (fragment) chromeHtml = fragment;
+  }
+
+  return { fontFaces, faviconDataUri, chromeHtml };
 }
 
 // ---------------------------------------------------------------------------
@@ -169,7 +195,7 @@ function main(argv) {
   // raw.json lives at the root of its capture pack; read the Step-2 assets from
   // that same directory so the documented Step-3 command injects them.
   const packDir = dirname(inputPath);
-  const { fontFaces, faviconDataUri } = loadPackAssets(packDir);
+  const { fontFaces, faviconDataUri, chromeHtml } = loadPackAssets(packDir);
 
   const html = assembleShell({
     clientName,
@@ -177,12 +203,14 @@ function main(argv) {
     componentsCss,
     fontFaces,
     faviconDataUri,
+    chromeHtml,
   });
   writeFileSync(outFile, html);
   process.stderr.write(
     `wrote ${outFile} (${html.length} bytes)` +
       `${faviconDataUri ? " [favicon]" : ""}` +
-      `${fontFaces ? " [@font-face]" : ""}\n`,
+      `${fontFaces ? " [@font-face]" : ""}` +
+      `${chromeHtml ? " [chrome]" : ""}\n`,
   );
 }
 

@@ -125,7 +125,33 @@ test("loadPackAssets injects a real @font-face block but ignores a comment-only 
 
 test("loadPackAssets returns empties for a pack with no captured assets", () => {
   withTempPack((dir) => {
-    assert.deepEqual(loadPackAssets(dir), { fontFaces: "", faviconDataUri: "" });
+    // chromeHtml is undefined (not "") when no pack/chrome.html exists so the
+    // assembler falls back to the placeholder chrome rather than an empty body.
+    assert.deepEqual(loadPackAssets(dir), {
+      fontFaces: "",
+      faviconDataUri: "",
+      chromeHtml: undefined,
+    });
+  });
+});
+
+test("loadPackAssets reads reconstructed chrome from pack/chrome.html", () => {
+  withTempPack((dir) => {
+    assert.equal(loadPackAssets(dir).chromeHtml, undefined, "absent -> undefined");
+    const fragment =
+      '<header class="site-header">RECON</header>\n<footer class="site-footer"></footer>';
+    writeFileSync(join(dir, "chrome.html"), fragment + "\n");
+    const { chromeHtml } = loadPackAssets(dir);
+    assert.equal(chromeHtml, fragment);
+    // and it flows through to the assembled shell, replacing the placeholder.
+    const html = assembleShell({
+      clientName: "Halfords",
+      tokensCss: generateTokensCss(halfords),
+      componentsCss: generateComponentsCss(halfords),
+      chromeHtml,
+    });
+    assert.match(html, /RECON/);
+    assert.ok(!html.includes("Placeholder footer"));
   });
 });
 

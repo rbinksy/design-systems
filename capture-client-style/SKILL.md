@@ -133,13 +133,94 @@ commercial binary is ever embedded. When every captured family is commercial,
 `pack/fontfaces.css` carries only a comment and **no** `@font-face` block is
 injected (legally clean) — the substitute stack does the work.
 
-At the end of Phase 2 the shell renders with the client's **real tokens,
-components, fonts, logo, and favicon** — but the chrome is still the static
-placeholder. Chrome reconstruction, the QA gate, and per-client packaging are
-**Steps 4–7, added in Phase 3**; the fallback ladder branching is **added in
-Phase 4**.
+After Step 3 the shell renders with the client's **real tokens, components,
+fonts, logo, and favicon** — but the chrome is still the static placeholder.
+Steps 4–7 below reconstruct the real chrome, gate it on a QA eyeball, and
+package the deliverable.
+
+### Step 4 — Reconstruct the chrome and bake it into the shell
+
+The header / nav / footer are reconstructed by **Claude (multimodal)** from
+`pack/reference.png` + the generated tokens/components + the logo + the live
+**header/footer accessibility snapshot** (`browser_snapshot`, for the real nav
+labels), then **baked into the shell** so product & design never rebuild chrome.
+Follow the templated prompt in
+**[references/reconstruct-chrome.md](references/reconstruct-chrome.md)**:
+
+- rebuild **only** header (logo via inline SVG, search, primary nav, utility
+  icons) and footer (link columns, legal strip) visible in `reference.png`;
+- use the **real labels from the `browser_snapshot` accessibility tree**;
+- pull **every** value from `var(--token)` and the generated component classes —
+  never literals; reproduce the banding/spacing from the screenshot;
+- leave `<main>` / `#prototype-slot` **empty**;
+- fixed output regions: `.site-header` / `.site-nav` / `.site-footer`.
+
+Write the reconstructed fragment to `pack/chrome.html`, then re-assemble — the
+CLI reads `pack/chrome.html` (alongside `raw.json`) and injects it as
+`chromeHtml`, enforcing the hybrid embed policy (tokens / components / fonts /
+logo / favicon embedded; imagery referenced):
+
+```bash
+node scripts/assemble-shell.mjs pack/raw.json pack/shell.html "<Client Name>"
+# prints [favicon] [@font-face] [chrome] for whatever it injected
+```
+
+### Step 5 — QA gate ("looks like their site")
+
+Render the assembled `pack/shell.html` and judge it against `pack/reference.png`.
+Follow **[references/qa-gate.md](references/qa-gate.md)**:
+
+- `browser_navigate` to the local `file://…/pack/shell.html`;
+- one full-page `browser_take_screenshot` → `pack/shell.png`;
+- compare header + footer crops side-by-side against `reference.png`.
+
+**Pass** = it reads unmistakably as the client's site (chrome banding, brand
+color, type, components, logo, nav labels). **Fail** = enter the fallback ladder
+(Phase 4) and re-run this gate after each rung. `reference.png` is the
+guaranteed backstop.
+
+### Step 6 — Package the per-client folder
+
+Define **`<slug>` = the registrable domain, lowercased, dots → hyphens**
+(`halfords.com` → `halfords`; `example.co.uk` → `example`). Write the deliverable
+tree with `scripts/package-client.mjs` (it derives the slug from `raw.json`'s
+`url`, renders `HOW-TO-USE.md` from the template, asserts the shell is
+self-sufficient, and enforces the ~2 MB size budget / ~5 MB ceiling):
+
+```bash
+node scripts/package-client.mjs pack "<Client Name>"   # -> clients/<slug>/
+```
+
+This produces:
+
+```
+clients/<slug>/
+  shell.html              # the single self-contained starter shell (deliverable)
+  reference.png           # full-page screenshot — QA baseline + Project knowledge
+  HOW-TO-USE.md           # Phase 2 instructions + Project custom-instructions text
+  pack/
+    tokens.css  components.css  raw.json
+    assets/               # logo / favicon / fonts / imagery
+```
+
+`shell.html` is self-sufficient on its own; `pack/` exists for regeneration, the
+offline-imagery escalation, and audit. `clients/` is git-ignored.
+
+### Step 7 — Project handoff
+
+The folder is **drop-in for a per-client Claude Project** (populated by a human
+upload — we do not create Projects programmatically). `HOW-TO-USE.md` carries the
+Project name, the knowledge to upload (`shell.html`, `reference.png`,
+`HOW-TO-USE.md`), and the **custom-instructions text** — the same contract as the
+shell's in-file how-to comment. Because the shell is fully self-contained, it
+also works as a plain upload into any chat when Projects aren't available.
+
+The fallback ladder branching (for thin / dynamic sites) is **added in Phase 4**.
 
 ## Reference Files
 
 - [`references/asset-capture.md`](references/asset-capture.md) — the Playwright-MCP asset + screenshot capture procedure (Step 2).
 - [`references/starter-shell.template.html`](references/starter-shell.template.html) — the fixed shell skeleton.
+- [`references/reconstruct-chrome.md`](references/reconstruct-chrome.md) — the chrome reconstruction prompt (Step 4).
+- [`references/qa-gate.md`](references/qa-gate.md) — the "looks like their site" QA gate (Step 5).
+- [`references/HOW-TO-USE.template.md`](references/HOW-TO-USE.template.md) — the per-client HOW-TO-USE.md + Project custom-instructions template (Steps 6–7).
