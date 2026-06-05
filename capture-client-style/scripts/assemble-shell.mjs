@@ -12,7 +12,7 @@
 //
 // No runtime dependencies. ESM. Node >= 20.
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -99,9 +99,62 @@ export function assembleShell({
 }
 
 // ---------------------------------------------------------------------------
+// Pack-derived asset loading (CLI only — keeps the pure assembleShell()
+// signature unchanged; only the CLI/skill path reads the captured pack).
+// ---------------------------------------------------------------------------
+
+/**
+ * Read the Step-2 capture artifacts that live alongside `raw.json` in the pack
+ * directory and turn them into the `fontFaces` / `faviconDataUri` strings
+ * assembleShell() accepts. Everything is optional: a missing artifact just
+ * yields an empty value (the shell still assembles, falling back to the
+ * template defaults).
+ *
+ * - fontFaces: the contents of `pack/fontfaces.css` (the base64 @font-face
+ *   block produced by the font licensing ladder; empty when every family is
+ *   commercial, as on Halfords).
+ * - faviconDataUri: prefers a pre-computed `pack/favicon.datauri.txt`; else
+ *   base64-encodes the captured raster (`pack/assets/favicon.png`, then
+ *   `pack/favicon.png`) into a `data:image/png;base64,…` URI.
+ *
+ * @param {string} packDir
+ * @returns {{ fontFaces: string, faviconDataUri: string }}
+ */
+export function loadPackAssets(packDir) {
+  let fontFaces = "";
+  const fontFacesPath = join(packDir, "fontfaces.css");
+  if (existsSync(fontFacesPath)) {
+    fontFaces = readFileSync(fontFacesPath, "utf8").trim();
+    // A pack may carry only an explanatory comment (no real @font-face rule)
+    // when every captured family is commercial — inject nothing in that case.
+    if (!/@font-face/i.test(fontFaces)) fontFaces = "";
+  }
+
+  let faviconDataUri = "";
+  const dataUriPath = join(packDir, "favicon.datauri.txt");
+  if (existsSync(dataUriPath)) {
+    faviconDataUri = readFileSync(dataUriPath, "utf8").trim();
+  } else {
+    const rasterCandidates = [
+      join(packDir, "assets", "favicon.png"),
+      join(packDir, "favicon.png"),
+    ];
+    const raster = rasterCandidates.find((p) => existsSync(p));
+    if (raster) {
+      const b64 = readFileSync(raster).toString("base64");
+      faviconDataUri = `data:image/png;base64,${b64}`;
+    }
+  }
+
+  return { fontFaces, faviconDataUri };
+}
+
+// ---------------------------------------------------------------------------
 // CLI: node scripts/assemble-shell.mjs <raw.json> [outFile] [clientName]
-//   Generates tokens + components from the fixture and writes an assembled
-//   shell.html (placeholder chrome).
+//   Generates tokens + components from raw.json and writes an assembled
+//   shell.html. When raw.json lives inside a capture pack, the Step-2 assets
+//   (fontfaces.css + favicon) are read from that pack dir and injected so the
+//   documented command yields a shell carrying the real favicon + @font-face.
 // ---------------------------------------------------------------------------
 
 function main(argv) {
@@ -113,9 +166,24 @@ function main(argv) {
   const tokensCss = generateTokensCss(raw);
   const componentsCss = generateComponentsCss(raw);
 
-  const html = assembleShell({ clientName, tokensCss, componentsCss });
+  // raw.json lives at the root of its capture pack; read the Step-2 assets from
+  // that same directory so the documented Step-3 command injects them.
+  const packDir = dirname(inputPath);
+  const { fontFaces, faviconDataUri } = loadPackAssets(packDir);
+
+  const html = assembleShell({
+    clientName,
+    tokensCss,
+    componentsCss,
+    fontFaces,
+    faviconDataUri,
+  });
   writeFileSync(outFile, html);
-  process.stderr.write(`wrote ${outFile} (${html.length} bytes)\n`);
+  process.stderr.write(
+    `wrote ${outFile} (${html.length} bytes)` +
+      `${faviconDataUri ? " [favicon]" : ""}` +
+      `${fontFaces ? " [@font-face]" : ""}\n`,
+  );
 }
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];

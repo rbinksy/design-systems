@@ -1,11 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, mkdtempSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 import { generateTokensCss, generateComponentsCss } from "../generate-css.mjs";
-import { assembleShell, PLACEHOLDER_CHROME } from "../assemble-shell.mjs";
+import { assembleShell, PLACEHOLDER_CHROME, loadPackAssets } from "../assemble-shell.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FIXTURES = join(HERE, "..", "..", "fixtures");
@@ -72,4 +73,79 @@ test("a caller-supplied chromeHtml overrides the placeholder", () => {
   });
   assert.match(html, /CUSTOM/);
   assert.ok(!html.includes("Placeholder footer"));
+});
+
+// ---------------------------------------------------------------------------
+// Pack-derived asset loading (the CLI wiring that reaches the documented
+// Step-3 command). This is the integration glue between Step-2 capture and
+// assembleShell()'s fontFaces / faviconDataUri inputs.
+// ---------------------------------------------------------------------------
+
+function withTempPack(fn) {
+  const dir = mkdtempSync(join(tmpdir(), "pack-"));
+  try {
+    return fn(dir);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test("loadPackAssets reads a precomputed favicon.datauri.txt", () => {
+  withTempPack((dir) => {
+    const uri = "data:image/png;base64,AAAA";
+    writeFileSync(join(dir, "favicon.datauri.txt"), uri + "\n");
+    const { faviconDataUri } = loadPackAssets(dir);
+    assert.equal(faviconDataUri, uri);
+  });
+});
+
+test("loadPackAssets base64-encodes assets/favicon.png when no data URI file exists", () => {
+  withTempPack((dir) => {
+    mkdirSync(join(dir, "assets"));
+    const bytes = Buffer.from([0x89, 0x50, 0x4e, 0x47]); // PNG magic
+    writeFileSync(join(dir, "assets", "favicon.png"), bytes);
+    const { faviconDataUri } = loadPackAssets(dir);
+    assert.equal(faviconDataUri, `data:image/png;base64,${bytes.toString("base64")}`);
+  });
+});
+
+test("loadPackAssets injects a real @font-face block but ignores a comment-only fontfaces.css", () => {
+  withTempPack((dir) => {
+    writeFileSync(
+      join(dir, "fontfaces.css"),
+      "/* No embeddable font faces: commercial family. */\n",
+    );
+    assert.equal(loadPackAssets(dir).fontFaces, "", "comment-only pack injects nothing");
+
+    const realFace = '@font-face { font-family: "X"; src: url(data:font/woff2;base64,AA); }';
+    writeFileSync(join(dir, "fontfaces.css"), realFace + "\n");
+    assert.match(loadPackAssets(dir).fontFaces, /@font-face/);
+  });
+});
+
+test("loadPackAssets returns empties for a pack with no captured assets", () => {
+  withTempPack((dir) => {
+    assert.deepEqual(loadPackAssets(dir), { fontFaces: "", faviconDataUri: "" });
+  });
+});
+
+test("assembled shell carries the pack favicon as a base64 <link rel=icon>", () => {
+  withTempPack((dir) => {
+    mkdirSync(join(dir, "assets"));
+    const bytes = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a]);
+    writeFileSync(join(dir, "assets", "favicon.png"), bytes);
+    const { fontFaces, faviconDataUri } = loadPackAssets(dir);
+    const html = assembleShell({
+      clientName: "Halfords",
+      tokensCss: generateTokensCss(halfords),
+      componentsCss: generateComponentsCss(halfords),
+      fontFaces,
+      faviconDataUri,
+    });
+    assert.match(
+      html,
+      new RegExp(`<link rel="icon" href="data:image/png;base64,${bytes.toString("base64")}">`),
+    );
+    assert.ok(!html.includes('href="data:,"'), "no empty favicon placeholder remains");
+  });
 });

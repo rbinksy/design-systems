@@ -46,7 +46,7 @@ test("--color-background comes from manifest.backgroundColor", () => {
   assert.equal(roles["--color-background"], "#ffffff");
 });
 
-test("font roles derive AktivGrotesk + fallback stack from typography.styles[]", () => {
+test("font roles derive AktivGrotesk from typography.styles[] and apply the font-policy substitute stack", () => {
   // Top-level font fields are undefined on Halfords.
   assert.equal(halfords.typography.headingFont, undefined);
   assert.equal(halfords.typography.bodyFont, undefined);
@@ -54,12 +54,17 @@ test("font roles derive AktivGrotesk + fallback stack from typography.styles[]",
   const fonts = resolveFontRoles(halfords);
   assert.ok(fonts["--font-body"], "expected --font-body");
   assert.ok(fonts["--font-heading"], "expected --font-heading");
-  assert.match(fonts["--font-body"], /AktivGrotesk/);
-  assert.match(fonts["--font-heading"], /AktivGrotesk/);
-  // Fallback stack carried through from styles[].fallbacks.
-  assert.match(fonts["--font-body"], /Arial/);
-  // Terminates with a generic family.
-  assert.match(fonts["--font-body"], /(sans-serif|system-ui)\s*$/);
+  // The family is derived from typography.styles[] (real family first)…
+  assert.match(fonts["--font-body"], /^"AktivGrotesk"/);
+  assert.match(fonts["--font-heading"], /^"AktivGrotesk"/);
+  // …and because AktivGrotesk is commercial (not Google, not on the open
+  // allowlist), the font licensing ladder replaces the page's own fallbacks
+  // with the classification-matched free Google substitute (Inter) → system-ui,
+  // exactly as references/asset-capture.md §3 documents.
+  assert.equal(fonts["--font-body"], '"AktivGrotesk", "Inter", system-ui, sans-serif');
+  assert.equal(fonts["--font-heading"], '"AktivGrotesk", "Inter", system-ui, sans-serif');
+  // The page's commercial-only Arial fallback chain is intentionally dropped.
+  assert.doesNotMatch(fonts["--font-body"], /Arial/);
 });
 
 test('the dark #242424 "Load more" button classifies as secondary, not primary', () => {

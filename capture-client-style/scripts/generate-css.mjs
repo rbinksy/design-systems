@@ -18,6 +18,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
+import { fontPolicyFor } from "./font-policy.mjs";
+
 // ---------------------------------------------------------------------------
 // Color normalization
 // ---------------------------------------------------------------------------
@@ -206,8 +208,37 @@ function fontStack(family, fallbacks, generic = "sans-serif") {
 }
 
 /**
+ * Build the policy-aware stack for a resolved typography style. Applies the
+ * font licensing ladder (scripts/font-policy.mjs) so the emitted `--font-*`
+ * stack matches what references/asset-capture.md §3 documents:
+ *   - commercial / unknown family (e.g. AktivGrotesk): use
+ *     `fontPolicyFor(family, sources).stack` — real family first, then the
+ *     classification-matched free Google substitute (Inter / Source Sans 3 / …),
+ *     then system-ui → generic. The page's own fallbacks are intentionally
+ *     dropped: the substitute is the deliberate, embeddable stand-in.
+ *   - embeddable family (google / open): the binary is downloaded + embedded as
+ *     an @font-face, so keep the real family first with the page's own fallback
+ *     stack verbatim (terminated by a generic).
+ */
+function policyStack(family, fallbacks, sources, generic = "sans-serif") {
+  const policy = fontPolicyFor(family, sources);
+  if (policy.classification === "commercial") {
+    // stack already terminates in `system-ui, <generic>` for sans; for a
+    // non-default generic (mono) re-resolve with the right tail.
+    if (generic !== "sans-serif") {
+      const sub = policy.substitute;
+      return `"${family}", "${sub}", system-ui, ${generic}`;
+    }
+    return policy.stack;
+  }
+  // Embeddable: real family first + the page's documented fallback stack.
+  return fontStack(family, fallbacks, generic);
+}
+
+/**
  * Resolve font roles from typography.styles[] (top-level headingFont/bodyFont/
- * monoFont are unreliable and were undefined on Halfords).
+ * monoFont are unreliable and were undefined on Halfords), applying the font
+ * licensing ladder so the emitted stacks match references/asset-capture.md §3.
  *   --font-heading: style with context heading-1 (or display/heading-*)
  *   --font-body:    style with context body (else first non-heading style)
  *   --font-mono:    any style whose family looks monospace (else omitted)
@@ -215,6 +246,7 @@ function fontStack(family, fallbacks, generic = "sans-serif") {
  */
 export function resolveFontRoles(raw) {
   const styles = Array.isArray(raw?.typography?.styles) ? raw.typography.styles : [];
+  const sources = raw?.typography?.sources ?? {};
   const byContext = (ctx) => styles.find((s) => s?.context === ctx);
   const byContextPrefix = (prefix) =>
     styles.find((s) => typeof s?.context === "string" && s.context.startsWith(prefix));
@@ -224,20 +256,20 @@ export function resolveFontRoles(raw) {
   const headingStyle =
     byContext("heading-1") || byContext("display") || byContextPrefix("heading");
   if (headingStyle?.family) {
-    roles["--font-heading"] = fontStack(headingStyle.family, headingStyle.fallbacks);
+    roles["--font-heading"] = policyStack(headingStyle.family, headingStyle.fallbacks, sources);
   }
 
   const bodyStyle =
     byContext("body") || styles.find((s) => s?.family && s.context !== headingStyle?.context);
   if (bodyStyle?.family) {
-    roles["--font-body"] = fontStack(bodyStyle.family, bodyStyle.fallbacks);
+    roles["--font-body"] = policyStack(bodyStyle.family, bodyStyle.fallbacks, sources);
   }
 
   const monoStyle = styles.find(
     (s) => typeof s?.family === "string" && /mono|courier|consol/i.test(s.family),
   );
   if (monoStyle?.family) {
-    roles["--font-mono"] = fontStack(monoStyle.family, monoStyle.fallbacks, "monospace");
+    roles["--font-mono"] = policyStack(monoStyle.family, monoStyle.fallbacks, sources, "monospace");
   }
 
   return roles;
