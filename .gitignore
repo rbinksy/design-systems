@@ -13,3 +13,9 @@ capture-client-style/shell.html
 capture-client-style/tokens.css
 capture-client-style/components.css
 !capture-client-style/fixtures/
+
+# Share the capture-client-style skill install via the repo.
+# (Global gitignore excludes .claude/; re-include only .claude/skills/.)
+!.claude/
+.claude/*
+!.claude/skills/
