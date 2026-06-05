@@ -1,0 +1,46 @@
+{
+  "_comment": "Synthetic sparse extraction — used by detectThinOutput tests to exercise all thin triggers deterministically. All structural thin signals are present: palette < 3, empty typography.styles, all components.* empty, and no manifest/favicons.",
+  "meta": {
+    "dembrandtVersion": "0.15.0",
+    "url": "https://example.com/",
+    "extractedAt": "2026-01-01T00:00:00.000Z"
+  },
+  "url": "https://example.com/",
+  "colors": {
+    "palette": [
+      { "normalized": "#111111", "role": "surface", "count": 2, "confidence": "medium" }
+    ],
+    "semantic": {},
+    "cssVariables": {}
+  },
+  "typography": {
+    "styles": [],
+    "sources": {
+      "googleFonts": [],
+      "selfHostedFonts": [],
+      "adobeFonts": []
+    }
+  },
+  "spacing": {
+    "commonValues": [],
+    "scaleType": "unknown"
+  },
+  "borderRadius": {
+    "values": []
+  },
+  "shadows": [],
+  "components": {
+    "buttons": [],
+    "inputs": {},
+    "links": [],
+    "badges": { "all": [] }
+  },
+  "logo": null,
+  "logoInstances": [],
+  "favicons": [],
+  "manifest": null,
+  "breakpoints": [],
+  "motion": {},
+  "gradients": [],
+  "borders": []
+}

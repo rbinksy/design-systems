@@ -66,11 +66,43 @@ Optional add-ons / escalations (merged into the same pack — see the
 [fallback ladder](references/fallback-ladder.md), added in Phase 4):
 `--slow`, `--crawl N`, `--dark-mode`, `--mobile`, `--dtcg`.
 
-**Then evaluate the run.** Capture the exit code and `pack/stderr.log`, and use
-`detectThinOutput(raw, { exitCode, stderr })` from `scripts/generate-css.mjs` to
-decide whether to branch into the fallback ladder (Phase 4). On Halfords the
-stderr `timeout(s) occurred during extraction` is a **soft** signal that still
-yields rich output.
+**Then evaluate the run.** Capture the exit code and `pack/stderr.log`, parse
+`pack/raw.json`, and call `detectThinOutput(raw, { exitCode, stderr })` from
+`scripts/generate-css.mjs` to check for thin output:
+
+```javascript
+import { readFileSync } from "node:fs";
+import { detectThinOutput } from "./scripts/generate-css.mjs";
+
+const raw    = JSON.parse(readFileSync("pack/raw.json", "utf8"));
+const stderr = readFileSync("pack/stderr.log", "utf8");
+const exitCode = /* captured above */;
+
+const { thin, reasons } = detectThinOutput(raw, { exitCode, stderr });
+```
+
+**If `thin: true`** — one or more structural signals fired (sparse palette,
+empty components, missing manifest/favicons, or non-zero exit). Do **not**
+continue the happy path. Enter the **[fallback ladder](references/fallback-ladder.md)**
+starting at Rung 1 (`dembrandt --slow` + optional `--crawl N`). Re-run the QA
+gate ([Step 5](#step-5--qa-gate-looks-like-their-site)) after each rung; stop
+when it passes.
+
+**Thin-output triggers** (any one flips `thin: true`):
+- dembrandt **exit code ≠ 0**
+- `pack/raw.json` `colors.palette` has **fewer than 3 colors**
+- `typography.styles` is **empty**
+- **all** `components.{buttons, inputs, links, badges}` are empty
+- **no `manifest`** or **no `favicons`**
+
+**Soft signal only** (surfaces in `reasons[]` but does not alone flip `thin`):
+- stderr `N timeout(s) occurred during extraction` — lowers confidence; weigh
+  it alongside the structural checks. The real Halfords extraction fired this
+  warning and still produced rich output.
+
+**If `thin: false`** — proceed to Step 2. The QA gate (Step 5) is the final
+safety net; a visual fail after a structurally-clean run is also addressed by
+the fallback ladder.
 
 ### Step 2 — Capture real assets + the full-page reference screenshot
 
@@ -224,3 +256,4 @@ The fallback ladder branching (for thin / dynamic sites) is **added in Phase 4**
 - [`references/reconstruct-chrome.md`](references/reconstruct-chrome.md) — the chrome reconstruction prompt (Step 4).
 - [`references/qa-gate.md`](references/qa-gate.md) — the "looks like their site" QA gate (Step 5).
 - [`references/HOW-TO-USE.template.md`](references/HOW-TO-USE.template.md) — the per-client HOW-TO-USE.md + Project custom-instructions template (Steps 6–7).
+- [`references/fallback-ladder.md`](references/fallback-ladder.md) — the three-rung fallback ladder for thin / failing extractions (branched into from Step 1 and Step 5).

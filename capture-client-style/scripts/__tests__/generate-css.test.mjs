@@ -162,3 +162,157 @@ test("detectThinOutput flags non-zero exit code as thin", () => {
   assert.equal(result.thin, true);
   assert.ok(result.reasons.some((r) => /exited with code 1/.test(r)));
 });
+
+// ---------------------------------------------------------------------------
+// Phase 4: granular sparse-count conditions + thin.raw.json fixture
+// ---------------------------------------------------------------------------
+
+// Load the thin fixture committed in Phase 4.
+const thin = JSON.parse(
+  readFileSync(join(FIXTURES, "thin.raw.json"), "utf8"),
+);
+
+test("thin.raw.json fixture trips detectThinOutput (thin:true) while halfords.raw.json does not", () => {
+  const thinResult = detectThinOutput(thin, { exitCode: 0, stderr: "" });
+  assert.equal(thinResult.thin, true, "thin.raw.json must be detected as thin");
+
+  // Confirm halfords still passes even with its real stderr timeout signal.
+  const richResult = detectThinOutput(halfords, { exitCode: 0, stderr: halfordsStderr });
+  assert.equal(richResult.thin, false, "halfords.raw.json must not be detected as thin");
+});
+
+test("detectThinOutput: palette < 3 is a thin trigger", () => {
+  const raw = {
+    colors: { palette: [{ normalized: "#aaaaaa" }, { normalized: "#bbbbbb" }] },
+    typography: { styles: [{ context: "body", family: "Arial" }] },
+    components: { buttons: [{ states: { default: { backgroundColor: "#aaaaaa" } } }], inputs: {}, links: [], badges: { all: [] } },
+    favicons: [{ url: "https://example.com/favicon.png" }],
+    manifest: { themeColor: "#aaaaaa" },
+  };
+  const result = detectThinOutput(raw, { exitCode: 0, stderr: "" });
+  assert.equal(result.thin, true);
+  assert.ok(
+    result.reasons.some((r) => /palette has fewer than 3 colors/.test(r)),
+    `expected palette reason, got: ${result.reasons.join("; ")}`,
+  );
+});
+
+test("detectThinOutput: empty typography.styles is a thin trigger", () => {
+  const raw = {
+    colors: {
+      palette: [
+        { normalized: "#111111" },
+        { normalized: "#222222" },
+        { normalized: "#333333" },
+      ],
+    },
+    typography: { styles: [] },
+    components: { buttons: [{ states: { default: { backgroundColor: "#111111" } } }], inputs: {}, links: [], badges: { all: [] } },
+    favicons: [{ url: "https://example.com/favicon.png" }],
+    manifest: { themeColor: "#111111" },
+  };
+  const result = detectThinOutput(raw, { exitCode: 0, stderr: "" });
+  assert.equal(result.thin, true);
+  assert.ok(
+    result.reasons.some((r) => /typography\.styles is empty/.test(r)),
+    `expected typography reason, got: ${result.reasons.join("; ")}`,
+  );
+});
+
+test("detectThinOutput: all components empty is a thin trigger", () => {
+  const raw = {
+    colors: {
+      palette: [
+        { normalized: "#111111" },
+        { normalized: "#222222" },
+        { normalized: "#333333" },
+      ],
+    },
+    typography: { styles: [{ context: "body", family: "Arial" }] },
+    components: { buttons: [], inputs: {}, links: [], badges: { all: [] } },
+    favicons: [{ url: "https://example.com/favicon.png" }],
+    manifest: { themeColor: "#111111" },
+  };
+  const result = detectThinOutput(raw, { exitCode: 0, stderr: "" });
+  assert.equal(result.thin, true);
+  assert.ok(
+    result.reasons.some((r) => /all component categories are empty/.test(r)),
+    `expected components reason, got: ${result.reasons.join("; ")}`,
+  );
+});
+
+test("detectThinOutput: missing manifest is a thin trigger", () => {
+  const raw = {
+    colors: {
+      palette: [
+        { normalized: "#111111" },
+        { normalized: "#222222" },
+        { normalized: "#333333" },
+      ],
+    },
+    typography: { styles: [{ context: "body", family: "Arial" }] },
+    components: { buttons: [{ states: { default: { backgroundColor: "#111111" } } }], inputs: {}, links: [], badges: { all: [] } },
+    favicons: [{ url: "https://example.com/favicon.png" }],
+    // manifest intentionally absent
+  };
+  const result = detectThinOutput(raw, { exitCode: 0, stderr: "" });
+  assert.equal(result.thin, true);
+  assert.ok(
+    result.reasons.some((r) => /no manifest/.test(r)),
+    `expected manifest reason, got: ${result.reasons.join("; ")}`,
+  );
+});
+
+test("detectThinOutput: missing favicons is a thin trigger", () => {
+  const raw = {
+    colors: {
+      palette: [
+        { normalized: "#111111" },
+        { normalized: "#222222" },
+        { normalized: "#333333" },
+      ],
+    },
+    typography: { styles: [{ context: "body", family: "Arial" }] },
+    components: { buttons: [{ states: { default: { backgroundColor: "#111111" } } }], inputs: {}, links: [], badges: { all: [] } },
+    favicons: [], // empty
+    manifest: { themeColor: "#111111" },
+  };
+  const result = detectThinOutput(raw, { exitCode: 0, stderr: "" });
+  assert.equal(result.thin, true);
+  assert.ok(
+    result.reasons.some((r) => /no favicons/.test(r)),
+    `expected favicons reason, got: ${result.reasons.join("; ")}`,
+  );
+});
+
+test("detectThinOutput: timeout soft-signal alone does NOT flip thin to true", () => {
+  // A structurally-rich raw.json + only the timeout stderr should stay thin:false.
+  const result = detectThinOutput(halfords, {
+    exitCode: 0,
+    stderr: "1 timeout(s) occurred during extraction: • Main content selector",
+  });
+  assert.equal(result.thin, false, "timeout alone must not flag thin");
+  assert.ok(
+    result.reasons.some((r) => /timeout\(s\) occurred during extraction \(soft signal\)/.test(r)),
+    "timeout must still appear in reasons[] as a soft signal",
+  );
+});
+
+test("detectThinOutput: exit code != 0 produces the expected reason message", () => {
+  const result = detectThinOutput(halfords, { exitCode: 2, stderr: "" });
+  assert.equal(result.thin, true);
+  assert.ok(
+    result.reasons.some((r) => /dembrandt exited with code 2/.test(r)),
+    `expected exit-code reason, got: ${result.reasons.join("; ")}`,
+  );
+});
+
+test("detectThinOutput: thin.raw.json produces reasons for palette, typography.styles, components, manifest, and favicons", () => {
+  const result = detectThinOutput(thin, { exitCode: 0, stderr: "" });
+  assert.equal(result.thin, true);
+  assert.ok(result.reasons.some((r) => /palette has fewer than 3 colors/.test(r)), "palette reason");
+  assert.ok(result.reasons.some((r) => /typography\.styles is empty/.test(r)), "typography reason");
+  assert.ok(result.reasons.some((r) => /all component categories are empty/.test(r)), "components reason");
+  assert.ok(result.reasons.some((r) => /no manifest/.test(r)), "manifest reason");
+  assert.ok(result.reasons.some((r) => /no favicons/.test(r)), "favicons reason");
+});
