@@ -1,0 +1,15 @@
+{
+  "name": "capture-client-style",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic CSS generation + starter-shell assembly for the capture-client-style skill.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "gen": "node scripts/generate-css.mjs",
+    "assemble": "node scripts/assemble-shell.mjs"
+  }
+}

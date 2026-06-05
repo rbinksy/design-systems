@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{CLIENT_NAME}} — Prototype Shell</title>
+  <link rel="icon" href="{{FAVICON_DATA_URI}}">
+
+  <!--
+    HOW TO USE THIS SHELL (Phase 2 — product & design)
+    • Build the new feature INTO <div id="prototype-slot">…</div> ONLY.
+    • Do NOT edit the header, footer, tokens, or component CSS — they ARE the client's brand.
+    • Style new UI with the existing component classes (.btn--primary, .input, .card …)
+      and design tokens (var(--color-primary), var(--space-4), var(--radius-2) …).
+    • Keep the feature inside .page-container so it sits in-context within the chrome.
+    • Internal demo only — real brand assets, not for public/production use.
+  -->
+
+  <style>
+    /* (1) TOKENS — fonts + :root custom properties (generated) */
+{{FONT_FACES}}
+{{TOKENS_CSS}}
+
+    /* (2) BASE — minimal reset; body uses brand bg/fg + body font */
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--color-background, #ffffff);
+      color: var(--color-foreground, #111111);
+      font-family: var(--font-body, system-ui, sans-serif);
+      line-height: 1.4;
+    }
+    img { max-width: 100%; height: auto; }
+    a { color: inherit; }
+    .page-container { max-width: 1200px; margin: 0 auto; padding: var(--space-5, 24px) var(--space-4, 16px); }
+
+    /* (3) COMPONENTS — generated from raw.json (.btn--*, .input*, .link, .card …) */
+{{COMPONENTS_CSS}}
+
+    /* (4) CHROME — .site-header / .site-nav / .site-footer (reconstructed, token-driven) */
+    .site-header { border-bottom: 4px solid var(--color-primary, #111); background: var(--color-background, #fff); padding: var(--space-4, 16px); display: flex; align-items: center; gap: var(--space-4, 16px); }
+    .site-header .brand { font-family: var(--font-heading, var(--font-body, system-ui)); font-weight: 700; font-size: 20px; color: var(--color-foreground, #111); }
+    .site-nav { background: var(--color-foreground, #111); color: var(--color-background, #fff); display: flex; gap: var(--space-5, 24px); padding: var(--space-3, 12px) var(--space-4, 16px); font-weight: 600; font-size: 14px; }
+    .site-footer { background: var(--color-foreground, #111); color: var(--color-background, #fff); padding: var(--space-5, 24px) var(--space-4, 16px); font-size: 13px; margin-top: var(--space-6, 32px); }
+  </style>
+</head>
+<body>
+{{CHROME_HTML}}
+
+  <main class="page-container">
+    <!-- ▼▼▼ BUILD THE FEATURE HERE — this is the only region you edit ▼▼▼ -->
+    <div id="prototype-slot"></div>
+    <!-- ▲▲▲ -->
+  </main>
+</body>
+</html>

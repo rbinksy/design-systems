@@ -1,0 +1,159 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
+import {
+  normalizeColor,
+  resolveColorRoles,
+  resolveFontRoles,
+  classifyButtonVariant,
+  generateTokensCss,
+  generateComponentsCss,
+  detectThinOutput,
+} from "../generate-css.mjs";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const FIXTURES = join(HERE, "..", "..", "fixtures");
+
+const halfords = JSON.parse(
+  readFileSync(join(FIXTURES, "halfords.raw.json"), "utf8"),
+);
+const halfordsStderr = readFileSync(
+  join(FIXTURES, "halfords.stderr.log"),
+  "utf8",
+);
+
+// ---------------------------------------------------------------------------
+
+test("normalizeColor converts rgb() and short hex to #rrggbb", () => {
+  assert.equal(normalizeColor("rgb(36, 36, 36)"), "#242424");
+  assert.equal(normalizeColor("rgb(255, 255, 255)"), "#ffffff");
+  assert.equal(normalizeColor("#ED1C24"), "#ed1c24");
+  assert.equal(normalizeColor("#abc"), "#aabbcc");
+});
+
+test("--color-primary resolves to brand red from manifest.themeColor, not the semantic green", () => {
+  const roles = resolveColorRoles(halfords);
+  assert.equal(roles["--color-primary"], "#ed1c24");
+  // Guard against regressing to colors.semantic.primary (rgb(25,137,0) -> #198900).
+  assert.notEqual(roles["--color-primary"], "#198900");
+});
+
+test("--color-background comes from manifest.backgroundColor", () => {
+  const roles = resolveColorRoles(halfords);
+  assert.equal(roles["--color-background"], "#ffffff");
+});
+
+test("font roles derive AktivGrotesk + fallback stack from typography.styles[]", () => {
+  // Top-level font fields are undefined on Halfords.
+  assert.equal(halfords.typography.headingFont, undefined);
+  assert.equal(halfords.typography.bodyFont, undefined);
+
+  const fonts = resolveFontRoles(halfords);
+  assert.ok(fonts["--font-body"], "expected --font-body");
+  assert.ok(fonts["--font-heading"], "expected --font-heading");
+  assert.match(fonts["--font-body"], /AktivGrotesk/);
+  assert.match(fonts["--font-heading"], /AktivGrotesk/);
+  // Fallback stack carried through from styles[].fallbacks.
+  assert.match(fonts["--font-body"], /Arial/);
+  // Terminates with a generic family.
+  assert.match(fonts["--font-body"], /(sans-serif|system-ui)\s*$/);
+});
+
+test('the dark #242424 "Load more" button classifies as secondary, not primary', () => {
+  const loadMore = halfords.components.buttons.find((b) => b.text === "Load more");
+  assert.ok(loadMore, "fixture should contain a Load more button");
+  const brandColors = new Set(["#ed1c24"]);
+  const variant = classifyButtonVariant(loadMore, { brandColors });
+  assert.equal(variant, "secondary");
+});
+
+test('the brand-colored "Add to Basket" button (green, matches no brand set) does not become secondary', () => {
+  const addToBasket = halfords.components.buttons.find(
+    (b) => b.text === "Add to Basket",
+  );
+  // With the brand set = themeColor red, the green button is neither brand-match
+  // nor neutral-grey, so it falls through to a positional variant (null here).
+  const variant = classifyButtonVariant(addToBasket, {
+    brandColors: new Set(["#ed1c24"]),
+  });
+  assert.notEqual(variant, "secondary");
+});
+
+test("generateComponentsCss skips empty badges and flattens inputs to .input + .input--search", () => {
+  const css = generateComponentsCss(halfords);
+  // badges.all is empty -> no .badge rules at all.
+  assert.ok(!/\.badge\b/.test(css), "should not emit any .badge rules");
+  // text input with specificType search -> .input--search.
+  assert.match(css, /\.input--search\s*\{/);
+  // The Load more dark button -> .btn--secondary.
+  assert.match(css, /\.btn--secondary\s*\{/);
+  // Values are literal hex-normalized, not var() indirection.
+  assert.match(css, /#242424/);
+  assert.ok(!/var\(--/.test(css), "component values must be literal, not var()");
+});
+
+test("generateComponentsCss maps focus state to :focus-visible for the search input", () => {
+  const css = generateComponentsCss(halfords);
+  assert.match(css, /\.input--search:focus-visible\s*\{/);
+});
+
+test("generateTokensCss emits --color-primary brand red and palette + scale vars", () => {
+  const css = generateTokensCss(halfords);
+  assert.match(css, /--color-primary:\s*#ed1c24;/);
+  assert.match(css, /--font-body:/);
+  assert.match(css, /--space-1:/);
+  assert.match(css, /--radius-1:/);
+  assert.match(css, /--shadow-1:/);
+  // Passes through the page's own CSS custom properties.
+  assert.match(css, /--color-blue-700:/);
+});
+
+test("scale vars drop low-confidence / count-1 noise", () => {
+  const css = generateTokensCss(halfords);
+  // The one-off low-confidence radius `0px 0px 12px 12px` (count 1) must be gone.
+  assert.ok(
+    !/--radius-\d+:\s*0px 0px 12px 12px;/.test(css),
+    "low-confidence count-1 radius should be filtered out",
+  );
+  // Sub-pixel count-2 spacing noise (e.g. 9.92px) must not appear as a scale step.
+  assert.ok(!/--space-\d+:\s*9\.92px;/.test(css), "sub-pixel spacing noise filtered");
+  // A real high-confidence radius step survives.
+  assert.match(css, /--radius-\d+:\s*4px;/);
+});
+
+test("detectThinOutput returns thin:false for the rich Halfords fixture (timeout is a soft signal)", () => {
+  const result = detectThinOutput(halfords, {
+    exitCode: 0,
+    stderr: halfordsStderr,
+  });
+  assert.equal(result.thin, false);
+  // But the real timeout soft-signal from stderr is still surfaced as a reason.
+  assert.ok(
+    result.reasons.some((r) => /timeout\(s\) occurred during extraction/.test(r)),
+    "should surface the timeout soft-signal reason from the real stderr log",
+  );
+});
+
+test("detectThinOutput returns thin:true with reasons for a sparse synthetic input", () => {
+  const sparse = {
+    colors: { palette: [{ normalized: "#000000" }] },
+    typography: { styles: [] },
+    components: { buttons: [], inputs: {}, links: [], badges: { all: [] } },
+    favicons: [],
+  };
+  const result = detectThinOutput(sparse, { exitCode: 0, stderr: "" });
+  assert.equal(result.thin, true);
+  assert.ok(result.reasons.length >= 3, "expected multiple thin reasons");
+  assert.ok(result.reasons.some((r) => /palette/.test(r)));
+  assert.ok(result.reasons.some((r) => /typography\.styles/.test(r)));
+  assert.ok(result.reasons.some((r) => /component categories are empty/.test(r)));
+});
+
+test("detectThinOutput flags non-zero exit code as thin", () => {
+  const result = detectThinOutput(halfords, { exitCode: 1, stderr: "" });
+  assert.equal(result.thin, true);
+  assert.ok(result.reasons.some((r) => /exited with code 1/.test(r)));
+});

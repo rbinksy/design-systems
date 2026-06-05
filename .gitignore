@@ -1,0 +1,15 @@
+
+# Riptide artifacts (cloud-synced)
+.humanlayer/tasks/
+
+# capture-client-style generated / run artifacts
+# (keep capture-client-style/ source + fixtures committed)
+node_modules/
+clients/
+capture-client-style/scripts/__tests__/.tmp/
+capture-client-style/pack/
+# scratch shell/css emitted when running the generators directly
+capture-client-style/shell.html
+capture-client-style/tokens.css
+capture-client-style/components.css
+!capture-client-style/fixtures/

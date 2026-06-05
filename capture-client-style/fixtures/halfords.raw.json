@@ -1,0 +1,1860 @@
+{
+  "url": "https://www.halfords.com/cycling/bike-parts/bike-tyres/",
+  "extractedAt": "2026-06-05T10:53:07.230Z",
+  "meta": {
+    "dembrandtVersion": "0.15.0",
+    "flags": {}
+  },
+  "siteName": "Halfords UK",
+  "logo": {
+    "source": "svg",
+    "context": "header",
+    "url": "https://www.halfords.com/",
+    "width": 300,
+    "height": 62,
+    "type": "wordmark",
+    "reversed": true,
+    "background": "#242424",
+    "safeZone": {
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "position": {
+      "top": 62,
+      "left": 264
+    }
+  },
+  "logoInstances": [
+    {
+      "source": "svg",
+      "context": "header",
+      "url": "https://www.halfords.com/",
+      "width": 300,
+      "height": 62,
+      "type": "wordmark",
+      "reversed": true,
+      "background": "#242424",
+      "safeZone": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "position": {
+        "top": 62,
+        "left": 264
+      }
+    }
+  ],
+  "favicons": [
+    {
+      "type": "icon",
+      "url": "https://www.halfords.com/mobify/bundle/234/static/ico/favicon-16x16.png",
+      "sizes": "16x16"
+    },
+    {
+      "type": "icon",
+      "url": "https://www.halfords.com/mobify/bundle/234/static/ico/favicon-32x32.png",
+      "sizes": "32x32"
+    },
+    {
+      "type": "icon",
+      "url": "https://www.halfords.com/mobify/bundle/234/static/ico/favicon-96x96.png",
+      "sizes": "96x96"
+    },
+    {
+      "type": "icon",
+      "url": "https://www.halfords.com/mobify/bundle/234/static/ico/favicon-128.png",
+      "sizes": "128x128"
+    },
+    {
+      "type": "icon",
+      "url": "https://www.halfords.com/mobify/bundle/234/static/ico/favicon-196x196.png",
+      "sizes": "196x196"
+    },
+    {
+      "type": "icon",
+      "url": "https://www.halfords.com/mobify/bundle/234/static/ico/favicon.ico",
+      "sizes": null
+    },
+    {
+      "type": "apple-touch-icon",
+      "url": "https://www.halfords.com/mobify/bundle/234/static/ico/favicon-196x196.png",
+      "sizes": "196x196"
+    }
+  ],
+  "manifest": {
+    "themeColor": "#ed1c24",
+    "backgroundColor": "#ffffff",
+    "name": "Halfords",
+    "shortName": "Halfords"
+  },
+  "colors": {
+    "semantic": {
+      "primary": "rgb(25, 137, 0)"
+    },
+    "palette": [
+      {
+        "color": "rgb(0, 0, 0)",
+        "normalized": "#000000",
+        "count": 3043,
+        "confidence": "high",
+        "sources": [
+          "halfords-link",
+          "css-v64bb1"
+        ],
+        "lch": "lch(0% 0 0)",
+        "oklch": "oklch(0% 0 0)",
+        "role": "surface",
+        "onColor": "#ffffff",
+        "hover": "#000000"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "normalized": "#ffffff",
+        "count": 504,
+        "confidence": "high",
+        "sources": [
+          "halfords-link",
+          "css-m198z6",
+          "list-item-container",
+          "manifest:background_color"
+        ],
+        "lch": "lch(100% 0 158.2)",
+        "oklch": "oklch(100% 0 89.88)",
+        "role": "surface",
+        "onColor": "#000000",
+        "hover": "#d9d9d9"
+      },
+      {
+        "color": "rgb(198, 198, 198)",
+        "normalized": "#c6c6c6",
+        "count": 377,
+        "confidence": "high",
+        "sources": [
+          "halfords-header-user-item-text",
+          "accordion-content"
+        ],
+        "lch": "lch(79.88% 0 158.2)",
+        "oklch": "oklch(82.66% 0 89.88)",
+        "role": "neutral",
+        "onColor": "#000000",
+        "hover": "#a8a8a8"
+      },
+      {
+        "color": "rgb(232, 2, 0)",
+        "normalized": "#e80200",
+        "count": 193,
+        "confidence": "high",
+        "sources": [],
+        "lch": "lch(48.52% 97.23 40.07)",
+        "oklch": "oklch(58.5% 0.24 29.31)",
+        "role": "accent",
+        "onColor": "#ffffff",
+        "hover": "#ff0200"
+      },
+      {
+        "color": "rgb(102, 102, 102)",
+        "normalized": "#666666",
+        "count": 40,
+        "confidence": "high",
+        "sources": [
+          "halfords-link"
+        ],
+        "lch": "lch(43.19% 0 158.2)",
+        "oklch": "oklch(51.03% 0 89.88)",
+        "role": "neutral",
+        "onColor": "#ffffff",
+        "hover": "#7a7a7a"
+      },
+      {
+        "color": "rgb(25, 137, 0)",
+        "normalized": "#198900",
+        "count": 18,
+        "confidence": "high",
+        "sources": [
+          "halfords-link",
+          "css-1uky3uc"
+        ],
+        "lch": "lch(49.61% 74.07 134.63)",
+        "oklch": "oklch(54.88% 0.182 141.34)",
+        "role": "accent",
+        "onColor": "#000000",
+        "hover": "#157400",
+        "variantOf": "primary"
+      },
+      {
+        "color": "rgb(255, 151, 24)",
+        "normalized": "#ff9718",
+        "count": 13,
+        "confidence": "high",
+        "sources": [
+          "css-1md7p6t",
+          "halfords-header-user-item",
+          "css-108vfcd"
+        ],
+        "lch": "lch(71.87% 79.82 66.81)",
+        "oklch": "oklch(76.91% 0.171 62.37)",
+        "role": "accent",
+        "onColor": "#000000",
+        "hover": "#d98014"
+      },
+      {
+        "color": "rgb(54, 54, 54)",
+        "normalized": "#363636",
+        "count": 3,
+        "confidence": "high",
+        "sources": [
+          "css-m198z6",
+          "css-1hu7qno"
+        ],
+        "lch": "lch(22.62% 0 158.2)",
+        "oklch": "oklch(33.29% 0 89.88)",
+        "role": "neutral",
+        "onColor": "#ffffff",
+        "hover": "#414141"
+      },
+      {
+        "color": "rgb(212, 125, 20)",
+        "normalized": "#d47d14",
+        "count": 1,
+        "confidence": "high",
+        "sources": [
+          "css-1md7p6t"
+        ],
+        "lch": "lch(60.53% 68.99 66.8)",
+        "oklch": "oklch(66.98% 0.148 62.4)",
+        "role": "accent",
+        "onColor": "#000000",
+        "hover": "#b46a11"
+      },
+      {
+        "color": "#ed1c24",
+        "normalized": "#ed1c24",
+        "count": 10,
+        "confidence": "high",
+        "sources": [
+          "manifest:theme_color"
+        ]
+      }
+    ],
+    "cssVariables": {
+      "--color-blue-700": {
+        "value": "#0078c2",
+        "lch": "lch(48.67% 46.33 269.88)",
+        "oklch": "oklch(55.61% 0.145 246.48)"
+      },
+      "--color-blue-400": {
+        "value": "#a6d2ea",
+        "lch": "lch(81.91% 18.74 241.65)",
+        "oklch": "oklch(84.05% 0.057 232.15)"
+      },
+      "--color-blue-1000": {
+        "value": "#134d7b",
+        "lch": "lch(31.52% 31.22 269.26)",
+        "oklch": "oklch(40.87% 0.096 247.48)"
+      },
+      "--color-brand-trade-card": {
+        "value": "#12bde7",
+        "lch": "lch(71.07% 40.1 232.59)",
+        "oklch": "oklch(74.05% 0.134 221.76)"
+      },
+      "--color-brand-eco": {
+        "value": "#65b055",
+        "lch": "lch(65.34% 56.79 136.42)",
+        "oklch": "oklch(68.71% 0.147 140.16)"
+      },
+      "--color-green-highlight": {
+        "value": "rgba(140, 198, 65, 1)",
+        "lch": "lch(73.77% 70.18 123.99)",
+        "oklch": "oklch(76.06% 0.173 129.99)"
+      },
+      "--color-purple-400": {
+        "value": "#ac99da",
+        "lch": "lch(66.99% 36.64 303.57)",
+        "oklch": "oklch(72.33% 0.095 297.4)"
+      },
+      "--color-turquoise-500": {
+        "value": "#055b73",
+        "lch": "lch(35.5% 24.12 236.14)",
+        "oklch": "oklch(43.83% 0.081 224.19)"
+      },
+      "--color-button-link-link-viewed": {
+        "value": "#800080",
+        "lch": "lch(29.78% 69.31 328.23)",
+        "oklch": "oklch(42.09% 0.193 328.36)"
+      },
+      "--color-success-sucess-container-stroke": {
+        "value": "#b2d8aa",
+        "lch": "lch(82.64% 28.13 138.49)",
+        "oklch": "oklch(84.27% 0.075 140.19)"
+      },
+      "--color-orange-200": {
+        "value": "#ffcb8b",
+        "lch": "lch(84.91% 40.27 74.76)",
+        "oklch": "oklch(87.39% 0.1 71.7)"
+      },
+      "--color-error-error-container-stroke": {
+        "value": "#eeb7b6",
+        "lch": "lch(79.29% 21.36 22.59)",
+        "oklch": "oklch(82.89% 0.064 19.74)"
+      },
+      "--color-yellow-600": {
+        "value": "#f7b50c",
+        "lch": "lch(77.79% 80.1 81.18)",
+        "oklch": "oklch(81.3% 0.166 81.75)"
+      },
+      "--color-brand-premium-gradient-start": {
+        "value": "#fbe07a",
+        "lch": "lch(89.5% 52.96 93.58)",
+        "oklch": "oklch(90.84% 0.126 94.88)"
+      },
+      "--color-green-50": {
+        "value": "#d8ebd4",
+        "lch": "lch(91.13% 13.79 139.12)",
+        "oklch": "oklch(91.97% 0.037 140.25)"
+      },
+      "--color-brand-cycling": {
+        "value": "#8cc47f",
+        "lch": "lch(73.92% 42.69 137.22)",
+        "oklch": "oklch(76.42% 0.112 139.78)"
+      },
+      "--color-green-800": {
+        "value": "#0c4400",
+        "lch": "lch(24.36% 44.64 134.12)",
+        "oklch": "oklch(33.78% 0.11 140.6)"
+      },
+      "--color-yellow-500": {
+        "value": "#ffec00",
+        "lch": "lch(92.24% 91.76 97.76)",
+        "oklch": "oklch(92.89% 0.196 103.61)"
+      },
+      "--color-interaction-blue-flag-input": {
+        "value": "rgba(0, 64, 255, 1)",
+        "lch": "lch(39.38% 112.23 301.15)",
+        "oklch": "oklch(50.11% 0.28 263.82)"
+      },
+      "--color-blue-800": {
+        "value": "#0064a3",
+        "lch": "lch(40.83% 40.73 269.9)",
+        "oklch": "oklch(48.87% 0.127 246.49)"
+      },
+      "--color-error-error": {
+        "value": "#b60200",
+        "lch": "lch(37.83% 81 40.11)",
+        "oklch": "oklch(48.8% 0.199 29.36)"
+      },
+      "--color-brand-chrome-highlight": {
+        "value": "rgba(153, 200, 255, 1)",
+        "lch": "lch(79.21% 31.93 266.6)",
+        "oklch": "oklch(81.97% 0.093 252.81)"
+      },
+      "--color-orange-100": {
+        "value": "#ffdcb2",
+        "lch": "lch(89.7% 25.89 76.25)",
+        "oklch": "oklch(91.36% 0.067 71.91)"
+      },
+      "--color-blue-600": {
+        "value": "#0bbbef",
+        "lch": "lch(70.76% 42.19 240.39)",
+        "oklch": "oklch(73.9% 0.141 227)"
+      },
+      "--color-blue-highlight": {
+        "value": "rgba(11, 190, 239, 1)",
+        "lch": "lch(71.64% 41.81 237.62)",
+        "oklch": "oklch(74.6% 0.14 225.13)"
+      },
+      "--color-orange-300": {
+        "value": "#ffb965",
+        "lch": "lch(80.12% 54.54 72.04)",
+        "oklch": "oklch(83.49% 0.129 69.41)"
+      },
+      "--color-green-700": {
+        "value": "#105b00",
+        "lch": "lch(33.12% 55.12 134.25)",
+        "oklch": "oklch(41.09% 0.135 141.02)"
+      }
+    },
+    "_raw": [
+      {
+        "color": "rgb(0, 0, 0)",
+        "normalized": "#000000",
+        "count": 3043
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "normalized": "#ffffff",
+        "count": 504
+      },
+      {
+        "color": "rgb(36, 36, 36)",
+        "normalized": "#242424",
+        "count": 512
+      },
+      {
+        "color": "rgb(222, 222, 222)",
+        "normalized": "#dedede",
+        "count": 113
+      },
+      {
+        "color": "rgb(198, 198, 198)",
+        "normalized": "#c6c6c6",
+        "count": 377
+      },
+      {
+        "color": "rgb(232, 2, 0)",
+        "normalized": "#e80200",
+        "count": 193
+      },
+      {
+        "color": "rgb(247, 181, 12)",
+        "normalized": "#f7b50c",
+        "count": 380
+      }
+    ]
+  },
+  "typography": {
+    "styles": [
+      {
+        "context": "heading-1",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "40px (2.50rem)",
+        "weight": 700,
+        "lineHeight": "1.40",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "heading-2",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "36px (2.25rem)",
+        "weight": 700,
+        "lineHeight": "1.44",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "heading-3",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "32px (2.00rem)",
+        "weight": 700,
+        "lineHeight": "1.38",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "heading-2",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "28px (1.75rem)",
+        "weight": 700,
+        "lineHeight": "1.14",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "body",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "24px (1.50rem)",
+        "weight": 700,
+        "lineHeight": "1.33",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "body",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "24px (1.50rem)",
+        "weight": 400,
+        "lineHeight": null,
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "link",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "20px (1.25rem)",
+        "weight": 400,
+        "lineHeight": "2.40",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "body",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "18px (1.13rem)",
+        "weight": 400,
+        "lineHeight": "1.33",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "body",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "18px (1.13rem)",
+        "weight": 700,
+        "lineHeight": "1.33",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "body",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "16px (1.00rem)",
+        "weight": 700,
+        "lineHeight": "1.15",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "link",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "16px (1.00rem)",
+        "weight": 400,
+        "lineHeight": "1.15",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "ui",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "16px (1.00rem)",
+        "weight": 700,
+        "lineHeight": "1.15",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "body",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "16px (1.00rem)",
+        "weight": 400,
+        "lineHeight": "1.15",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "ui",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "16px (1.00rem)",
+        "weight": 400,
+        "lineHeight": "1.15",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "link",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "16px (1.00rem)",
+        "weight": 700,
+        "lineHeight": "1.50",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "heading-2",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "16px (1.00rem)",
+        "weight": 700,
+        "lineHeight": "1.50",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "heading-3",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "16px (1.00rem)",
+        "weight": 700,
+        "lineHeight": "1.30",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "ui",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "16px (1.00rem)",
+        "weight": 400,
+        "lineHeight": null,
+        "spacing": "0.16px",
+        "transform": null
+      },
+      {
+        "context": "link",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "15px (0.94rem)",
+        "weight": 700,
+        "lineHeight": "1.75",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "ui",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "14.4px (0.90rem)",
+        "weight": 700,
+        "lineHeight": "1.00",
+        "spacing": "0.144px",
+        "transform": null
+      },
+      {
+        "context": "body",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "14px (0.88rem)",
+        "weight": 700,
+        "lineHeight": "1.43",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "link",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "14px (0.88rem)",
+        "weight": 400,
+        "lineHeight": "1.50",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "body",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "14px (0.88rem)",
+        "weight": 600,
+        "lineHeight": "1.15",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "body",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "14px (0.88rem)",
+        "weight": 400,
+        "lineHeight": "1.14",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "body",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "14px (0.88rem)",
+        "weight": 700,
+        "lineHeight": "1.43",
+        "spacing": null,
+        "transform": "uppercase"
+      },
+      {
+        "context": "ui",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "14px (0.88rem)",
+        "weight": 700,
+        "lineHeight": "1.43",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "ui",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "14px (0.88rem)",
+        "weight": 300,
+        "lineHeight": "1.15",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "ui",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "14px (0.88rem)",
+        "weight": 600,
+        "lineHeight": "1.00",
+        "spacing": "0.14px",
+        "transform": null
+      },
+      {
+        "context": "heading-4",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "14px (0.88rem)",
+        "weight": 700,
+        "lineHeight": "1.50",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "heading-4",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "14px (0.88rem)",
+        "weight": 600,
+        "lineHeight": "1.50",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "body",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "13.6px (0.85rem)",
+        "weight": 400,
+        "lineHeight": null,
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "ui",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "13.6px (0.85rem)",
+        "weight": 400,
+        "lineHeight": null,
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "ui",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "13.008px (0.81rem)",
+        "weight": 600,
+        "lineHeight": "1.00",
+        "spacing": "0.13008px",
+        "transform": null
+      },
+      {
+        "context": "link",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "13px (0.81rem)",
+        "weight": 400,
+        "lineHeight": "1.15",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "heading-3",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "12.992px (0.81rem)",
+        "weight": 600,
+        "lineHeight": "1.50",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "body",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "12.992px (0.81rem)",
+        "weight": 400,
+        "lineHeight": "1.50",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "link",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "12.992px (0.81rem)",
+        "weight": 400,
+        "lineHeight": "1.50",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "caption",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "12px (0.75rem)",
+        "weight": 400,
+        "lineHeight": "1.00",
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "ui",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "12px (0.75rem)",
+        "weight": 700,
+        "lineHeight": "1.00",
+        "spacing": "0.96px",
+        "transform": null
+      },
+      {
+        "context": "link",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "12px (0.75rem)",
+        "weight": 400,
+        "lineHeight": null,
+        "spacing": null,
+        "transform": null
+      },
+      {
+        "context": "link",
+        "family": "AktivGrotesk",
+        "fallbacks": "Arial, -apple-system, system-ui, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue",
+        "size": "11px (0.69rem)",
+        "weight": 600,
+        "lineHeight": "1.82",
+        "spacing": null,
+        "transform": null
+      }
+    ],
+    "sources": {
+      "googleFonts": [],
+      "adobeFonts": false,
+      "variableFonts": false,
+      "selfHostedFonts": [
+        "AktivGrotesk-Regular.woff2",
+        "AktivGrotesk-Black.woff2",
+        "AktivGrotesk-Bold.woff2"
+      ],
+      "customFonts": [
+        "AktivGrotesk-Regular.woff2",
+        "AktivGrotesk-Black.woff2",
+        "AktivGrotesk-Bold.woff2"
+      ]
+    }
+  },
+  "spacing": {
+    "scaleType": "8px",
+    "commonValues": [
+      {
+        "px": "1px",
+        "rem": "0.06rem",
+        "count": 6,
+        "numericValue": 1
+      },
+      {
+        "px": "2px",
+        "rem": "0.13rem",
+        "count": 27,
+        "numericValue": 2
+      },
+      {
+        "px": "4px",
+        "rem": "0.25rem",
+        "count": 2390,
+        "numericValue": 4
+      },
+      {
+        "px": "5px",
+        "rem": "0.31rem",
+        "count": 2217,
+        "numericValue": 5
+      },
+      {
+        "px": "6px",
+        "rem": "0.38rem",
+        "count": 176,
+        "numericValue": 6
+      },
+      {
+        "px": "8px",
+        "rem": "0.50rem",
+        "count": 2496,
+        "numericValue": 8
+      },
+      {
+        "px": "9.92px",
+        "rem": "0.62rem",
+        "count": 2,
+        "numericValue": 9.92
+      },
+      {
+        "px": "10px",
+        "rem": "0.63rem",
+        "count": 138,
+        "numericValue": 10
+      },
+      {
+        "px": "11.2px",
+        "rem": "0.70rem",
+        "count": 8,
+        "numericValue": 11.2
+      },
+      {
+        "px": "12px",
+        "rem": "0.75rem",
+        "count": 155,
+        "numericValue": 12
+      },
+      {
+        "px": "15px",
+        "rem": "0.94rem",
+        "count": 4,
+        "numericValue": 15
+      },
+      {
+        "px": "16px",
+        "rem": "1.00rem",
+        "count": 87,
+        "numericValue": 16
+      },
+      {
+        "px": "20px",
+        "rem": "1.25rem",
+        "count": 53,
+        "numericValue": 20
+      },
+      {
+        "px": "24px",
+        "rem": "1.50rem",
+        "count": 57,
+        "numericValue": 24
+      },
+      {
+        "px": "32px",
+        "rem": "2.00rem",
+        "count": 50,
+        "numericValue": 32
+      },
+      {
+        "px": "36.3906px",
+        "rem": "2.27rem",
+        "count": 2,
+        "numericValue": 36.3906
+      },
+      {
+        "px": "40px",
+        "rem": "2.50rem",
+        "count": 54,
+        "numericValue": 40
+      },
+      {
+        "px": "40.3906px",
+        "rem": "2.52rem",
+        "count": 3,
+        "numericValue": 40.3906
+      },
+      {
+        "px": "49px",
+        "rem": "3.06rem",
+        "count": 3,
+        "numericValue": 49
+      },
+      {
+        "px": "80px",
+        "rem": "5.00rem",
+        "count": 5,
+        "numericValue": 80
+      }
+    ]
+  },
+  "borderRadius": {
+    "values": [
+      {
+        "value": "0px 0px 12px 12px",
+        "count": 1,
+        "elements": [
+          "dialog"
+        ],
+        "confidence": "low",
+        "numericValue": 0
+      },
+      {
+        "value": "0px 8px 8px 0px",
+        "count": 1,
+        "elements": [
+          "Sign up for newsletter"
+        ],
+        "confidence": "low",
+        "numericValue": 0
+      },
+      {
+        "value": "1px",
+        "count": 8,
+        "elements": [
+          "span"
+        ],
+        "confidence": "medium",
+        "numericValue": 1
+      },
+      {
+        "value": "2px",
+        "count": 16,
+        "elements": [
+          "button",
+          "Close",
+          "div",
+          "Back"
+        ],
+        "confidence": "high",
+        "numericValue": 2
+      },
+      {
+        "value": "2.5px",
+        "count": 1,
+        "elements": [
+          "region"
+        ],
+        "confidence": "low",
+        "numericValue": 2.5
+      },
+      {
+        "value": "3px",
+        "count": 2,
+        "elements": [
+          "div"
+        ],
+        "confidence": "low",
+        "numericValue": 3
+      },
+      {
+        "value": "4px",
+        "count": 24,
+        "elements": [
+          "a",
+          "dialog",
+          "ul"
+        ],
+        "confidence": "high",
+        "numericValue": 4
+      },
+      {
+        "value": "4px 0px 0px 4px",
+        "count": 1,
+        "elements": [
+          "input"
+        ],
+        "confidence": "low",
+        "numericValue": 4
+      },
+      {
+        "value": "4px 0px",
+        "count": 11,
+        "elements": [
+          "span"
+        ],
+        "confidence": "high",
+        "numericValue": 4
+      },
+      {
+        "value": "5px",
+        "count": 2,
+        "elements": [
+          "button"
+        ],
+        "confidence": "low",
+        "numericValue": 5
+      },
+      {
+        "value": "8px",
+        "count": 6,
+        "elements": [
+          "div"
+        ],
+        "confidence": "medium",
+        "numericValue": 8
+      },
+      {
+        "value": "8px 0px 0px 8px",
+        "count": 1,
+        "elements": [
+          "input"
+        ],
+        "confidence": "low",
+        "numericValue": 8
+      },
+      {
+        "value": "12px",
+        "count": 18,
+        "elements": [
+          "div"
+        ],
+        "confidence": "high",
+        "numericValue": 12
+      },
+      {
+        "value": "16px",
+        "count": 1,
+        "elements": [
+          "div"
+        ],
+        "confidence": "low",
+        "numericValue": 16
+      },
+      {
+        "value": "17px",
+        "count": 1,
+        "elements": [
+          "Filter"
+        ],
+        "confidence": "low",
+        "numericValue": 17
+      },
+      {
+        "value": "20px",
+        "count": 29,
+        "elements": [
+          "svg",
+          "span"
+        ],
+        "confidence": "high",
+        "numericValue": 20
+      },
+      {
+        "value": "50px",
+        "count": 1,
+        "elements": [
+          "Cookie list search"
+        ],
+        "confidence": "low",
+        "numericValue": 50
+      },
+      {
+        "value": "999px",
+        "count": 1,
+        "elements": [
+          "input"
+        ],
+        "confidence": "low",
+        "numericValue": 999
+      },
+      {
+        "value": "9999px",
+        "count": 76,
+        "elements": [
+          "Open main menu",
+          "Close menu",
+          "Search product or services",
+          "Close search suggestions",
+          "nav"
+        ],
+        "confidence": "high",
+        "numericValue": 9999
+      },
+      {
+        "value": "50%",
+        "count": 52,
+        "elements": [
+          "Previous slide",
+          "Next slide",
+          "Add to wishlist"
+        ],
+        "confidence": "high",
+        "numericValue": 50
+      },
+      {
+        "value": "100%",
+        "count": 21,
+        "elements": [
+          "img",
+          "li",
+          "Follow us on Instagram",
+          "Follow us on Facebook",
+          "Follow us on X (Twitter)"
+        ],
+        "confidence": "high",
+        "numericValue": 100
+      }
+    ]
+  },
+  "borders": {
+    "combinations": [
+      {
+        "width": "0px 0px 0px 1px",
+        "style": "none none none solid",
+        "color": "rgb(255, 255, 255)",
+        "count": 362,
+        "elements": [
+          "menuitem"
+        ],
+        "confidence": "high"
+      },
+      {
+        "width": "1px",
+        "style": "solid",
+        "color": "rgb(222, 222, 222)",
+        "count": 82,
+        "elements": [
+          "nav",
+          "div",
+          "button",
+          "img"
+        ],
+        "confidence": "high"
+      },
+      {
+        "width": "0px 0px 1px",
+        "style": "none none solid",
+        "color": "rgb(0, 0, 0)",
+        "count": 47,
+        "elements": [
+          "button",
+          "div"
+        ],
+        "confidence": "high"
+      },
+      {
+        "width": "1px 0px 0px",
+        "style": "solid none none",
+        "color": "rgb(222, 222, 222)",
+        "count": 19,
+        "elements": [
+          "div",
+          "section"
+        ],
+        "confidence": "high"
+      },
+      {
+        "width": "1px",
+        "style": "solid",
+        "color": "rgb(20, 114, 0)",
+        "count": 18,
+        "elements": [
+          "a",
+          "button"
+        ],
+        "confidence": "high"
+      },
+      {
+        "width": "1px",
+        "style": "solid",
+        "color": "rgb(174, 174, 174)",
+        "count": 12,
+        "elements": [
+          "li",
+          "a"
+        ],
+        "confidence": "high"
+      },
+      {
+        "width": "2px",
+        "style": "inset",
+        "color": "rgb(0, 0, 0)",
+        "count": 8,
+        "elements": [
+          "iframe"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "width": "0px 0px 1px",
+        "style": "none none solid",
+        "color": "rgb(255, 255, 255)",
+        "count": 5,
+        "elements": [
+          "div"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "width": "0px 1px 1px",
+        "style": "none solid solid",
+        "color": "rgb(0, 0, 0)",
+        "count": 3,
+        "elements": [
+          "div"
+        ],
+        "confidence": "low"
+      },
+      {
+        "width": "1px",
+        "style": "solid",
+        "color": "rgb(255, 255, 255)",
+        "count": 3,
+        "elements": [
+          "span"
+        ],
+        "confidence": "low"
+      },
+      {
+        "width": "0px 0px 1px",
+        "style": "none none solid",
+        "color": "rgb(102, 102, 102)",
+        "count": 2,
+        "elements": [
+          "li"
+        ],
+        "confidence": "low"
+      },
+      {
+        "width": "1px",
+        "style": "solid",
+        "color": "rgb(25, 137, 0)",
+        "count": 2,
+        "elements": [
+          "button"
+        ],
+        "confidence": "low"
+      },
+      {
+        "width": "1px",
+        "style": "solid",
+        "color": "rgb(55, 167, 3)",
+        "count": 2,
+        "elements": [
+          "button"
+        ],
+        "confidence": "low"
+      },
+      {
+        "width": "2px",
+        "style": "solid",
+        "color": "rgb(222, 222, 222)",
+        "count": 1,
+        "elements": [
+          "a"
+        ],
+        "confidence": "low"
+      },
+      {
+        "width": "1px",
+        "style": "solid",
+        "color": "rgb(240, 240, 240)",
+        "count": 1,
+        "elements": [
+          "input"
+        ],
+        "confidence": "low"
+      },
+      {
+        "width": "1px",
+        "style": "solid",
+        "color": "rgb(212, 125, 20)",
+        "count": 1,
+        "elements": [
+          "button"
+        ],
+        "confidence": "low"
+      },
+      {
+        "width": "1px 0px",
+        "style": "solid none",
+        "color": "rgb(222, 222, 222)",
+        "count": 1,
+        "elements": [
+          "div"
+        ],
+        "confidence": "low"
+      },
+      {
+        "width": "1px",
+        "style": "solid",
+        "color": "rgb(54, 54, 54)",
+        "count": 1,
+        "elements": [
+          "button"
+        ],
+        "confidence": "low"
+      },
+      {
+        "width": "1px 0px 1px 1px",
+        "style": "double none double double",
+        "color": "rgb(198, 198, 198)",
+        "count": 1,
+        "elements": [
+          "input"
+        ],
+        "confidence": "low"
+      },
+      {
+        "width": "1px",
+        "style": "solid",
+        "color": "rgb(50, 174, 136)",
+        "count": 1,
+        "elements": [
+          "div"
+        ],
+        "confidence": "low"
+      },
+      {
+        "width": "1px",
+        "style": "solid",
+        "color": "rgb(216, 216, 216)",
+        "count": 1,
+        "elements": [
+          "div"
+        ],
+        "confidence": "low"
+      },
+      {
+        "width": "1px",
+        "style": "solid",
+        "color": "rgb(209, 209, 209)",
+        "count": 1,
+        "elements": [
+          "input"
+        ],
+        "confidence": "low"
+      },
+      {
+        "width": "1px",
+        "style": "solid",
+        "color": "rgb(187, 187, 187)",
+        "count": 1,
+        "elements": [
+          "button"
+        ],
+        "confidence": "low"
+      },
+      {
+        "width": "1px 0px 0px",
+        "style": "solid none none",
+        "color": "rgb(216, 216, 216)",
+        "count": 1,
+        "elements": [
+          "div"
+        ],
+        "confidence": "low"
+      }
+    ]
+  },
+  "shadows": [
+    {
+      "shadow": "rgba(0, 0, 0, 0.05) 0px -2px 0px 0px inset, rgb(222, 222, 222) 0px 0px 0px 1px inset",
+      "count": 7,
+      "confidence": "high"
+    },
+    {
+      "shadow": "rgba(36, 36, 36, 0.08) 0px 2px 10px 1px",
+      "count": 6,
+      "confidence": "high"
+    },
+    {
+      "shadow": "rgba(0, 0, 0, 0.25) 0px 2px 8px 0px",
+      "count": 1,
+      "confidence": "low"
+    },
+    {
+      "shadow": "rgba(36, 36, 36, 0.02) 0px 6px 8px 1px, rgba(0, 0, 0, 0.06) 0px 4px 6px 0px, rgba(36, 36, 36, 0.1) 0px 2px 4px -2px",
+      "count": 1,
+      "confidence": "low"
+    },
+    {
+      "shadow": "rgba(36, 36, 36, 0.02) 0px 6px 8px 0px",
+      "count": 1,
+      "confidence": "low"
+    },
+    {
+      "shadow": "rgba(0, 0, 0, 0.2) 0px 1px 3px 0px",
+      "count": 1,
+      "confidence": "low"
+    },
+    {
+      "shadow": "rgba(0, 0, 0, 0.35) 0px 0px 4px 0px",
+      "count": 1,
+      "confidence": "low"
+    },
+    {
+      "shadow": "rgba(0, 0, 0, 0.2) 0px 0px 4px 0px",
+      "count": 1,
+      "confidence": "low"
+    },
+    {
+      "shadow": "rgb(153, 153, 153) 0px 2px 10px -3px",
+      "count": 1,
+      "confidence": "low"
+    },
+    {
+      "shadow": "rgb(199, 197, 199) -3px -3px 5px -2px",
+      "count": 1,
+      "confidence": "low"
+    },
+    {
+      "shadow": "rgb(199, 197, 199) 0px 0px 12px 2px",
+      "count": 1,
+      "confidence": "low"
+    }
+  ],
+  "gradients": [],
+  "motion": {
+    "durations": [
+      {
+        "value": "0.2s",
+        "ms": 200,
+        "count": 10
+      },
+      {
+        "value": "1s",
+        "ms": 1000,
+        "count": 2
+      }
+    ],
+    "easings": [
+      {
+        "value": "ease-in-out",
+        "type": "ease-in-out",
+        "count": 9
+      },
+      {
+        "value": "ease",
+        "type": "ease",
+        "count": 3
+      }
+    ],
+    "animations": [],
+    "contexts": {
+      "link": {
+        "count": 10,
+        "durations": [
+          "0.2s"
+        ],
+        "easing": "ease-in-out",
+        "easingType": "ease-in-out",
+        "props": [
+          "opacity",
+          "top"
+        ]
+      },
+      "nav": {
+        "count": 1,
+        "durations": [
+          "1s"
+        ],
+        "easing": "ease",
+        "easingType": "ease",
+        "props": [
+          "transform",
+          "-webkit-transform"
+        ]
+      }
+    },
+    "interactiveDeltas": []
+  },
+  "components": {
+    "buttons": [
+      {
+        "states": {
+          "default": {
+            "backgroundColor": "rgb(36, 36, 36)",
+            "color": "rgb(255, 255, 255)",
+            "padding": "8px 12px",
+            "borderRadius": "9999px",
+            "border": "1px solid rgb(54, 54, 54)",
+            "fontSize": "14px",
+            "fontWeight": "700"
+          }
+        },
+        "fontWeight": "700",
+        "fontSize": "14px",
+        "text": "Load more",
+        "confidence": "high"
+      },
+      {
+        "states": {
+          "default": {
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(36, 36, 36)",
+            "padding": "10px 24px",
+            "borderRadius": "9999px",
+            "border": "1px solid rgba(0, 0, 0, 0)",
+            "boxShadow": "rgba(0, 0, 0, 0.05) 0px -2px 0px 0px inset, rgb(222, 222, 222) 0px 0px 0px 1px inset",
+            "fontSize": "16px",
+            "fontWeight": "700"
+          }
+        },
+        "fontWeight": "700",
+        "fontSize": "16px",
+        "text": "Discipline",
+        "confidence": "high"
+      },
+      {
+        "states": {
+          "default": {
+            "backgroundColor": "rgb(25, 137, 0)",
+            "color": "rgb(255, 255, 255)",
+            "padding": "12px 24px",
+            "borderRadius": "9999px",
+            "border": "1px solid rgb(20, 114, 0)",
+            "fontSize": "16px",
+            "fontWeight": "700"
+          }
+        },
+        "fontWeight": "700",
+        "fontSize": "16px",
+        "text": "Add to Basket",
+        "confidence": "high"
+      },
+      {
+        "states": {
+          "default": {
+            "backgroundColor": "rgb(255, 255, 255)",
+            "color": "rgb(36, 36, 36)",
+            "padding": "8px",
+            "borderRadius": "4px",
+            "border": "2px solid rgb(222, 222, 222)",
+            "boxShadow": "rgba(0, 0, 0, 0.25) 0px 2px 8px 0px",
+            "fontSize": "13px",
+            "fontWeight": "400"
+          }
+        },
+        "fontWeight": "400",
+        "fontSize": "13px",
+        "text": "Skip to main content",
+        "confidence": "high"
+      }
+    ],
+    "inputs": {
+      "text": [
+        {
+          "specificType": "search",
+          "states": {
+            "default": {
+              "backgroundColor": "rgb(255, 255, 255)",
+              "color": "rgb(36, 36, 36)",
+              "border": "0px none rgb(36, 36, 36)",
+              "borderRadius": "4px 0px 0px 4px",
+              "padding": "2px 32px 2px 16px",
+              "boxShadow": "none",
+              "outline": "rgb(36, 36, 36) none 3px"
+            },
+            "focus": {
+              "borderColor": "rgb(0, 0, 0)",
+              "outline": "rgb(0, 0, 0) solid 1px",
+              "border": "1px solid rgb(0, 0, 0)",
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgb(30, 174, 219)"
+            }
+          }
+        },
+        {
+          "specificType": "email",
+          "states": {
+            "default": {
+              "backgroundColor": "rgb(255, 255, 255)",
+              "color": "rgb(36, 36, 36)",
+              "border": "1px 0px 1px 1px double none double double rgb(198, 198, 198) rgb(36, 36, 36) rgb(198, 198, 198) rgb(198, 198, 198)",
+              "borderRadius": "8px 0px 0px 8px",
+              "padding": "9.92px 16px",
+              "boxShadow": "none",
+              "outline": "rgb(36, 36, 36) none 3px"
+            },
+            "focus": {
+              "borderColor": "rgb(0, 0, 0)",
+              "outline": "rgb(0, 0, 0) solid 1px",
+              "border": "1px solid rgb(0, 0, 0)",
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgb(30, 174, 219)"
+            }
+          }
+        }
+      ],
+      "checkbox": [
+        {
+          "specificType": "checkbox",
+          "states": {
+            "default": {
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "color": "rgb(0, 0, 0)",
+              "border": "0px none rgb(0, 0, 0)",
+              "borderRadius": "0px",
+              "padding": "0px",
+              "boxShadow": "none",
+              "outline": "rgb(0, 0, 0) none 3px"
+            },
+            "focus": {
+              "borderColor": "rgb(0, 0, 0)",
+              "outline": "rgb(0, 0, 0) solid 1px",
+              "border": "1px solid rgb(0, 0, 0)",
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgb(30, 174, 219)"
+            }
+          }
+        }
+      ],
+      "radio": [],
+      "select": []
+    },
+    "links": [
+      {
+        "color": "rgb(36, 36, 36)",
+        "textDecoration": "none",
+        "fontWeight": "400",
+        "states": {
+          "default": {
+            "color": "rgb(36, 36, 36)",
+            "textDecoration": "none"
+          },
+          "hover": {
+            "textDecoration": "none",
+            "color": "rgb(56, 96, 190)"
+          }
+        }
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "textDecoration": "none",
+        "fontWeight": "600",
+        "states": {
+          "default": {
+            "color": "rgb(255, 255, 255)",
+            "textDecoration": "none"
+          },
+          "hover": {
+            "textDecoration": "none",
+            "color": "rgb(56, 96, 190)"
+          }
+        }
+      },
+      {
+        "color": "rgb(102, 102, 102)",
+        "textDecoration": "none",
+        "fontWeight": "400",
+        "states": {
+          "default": {
+            "color": "rgb(102, 102, 102)",
+            "textDecoration": "none"
+          },
+          "hover": {
+            "textDecoration": "none",
+            "color": "rgb(56, 96, 190)"
+          }
+        }
+      },
+      {
+        "color": "rgb(0, 0, 0)",
+        "textDecoration": "none",
+        "fontWeight": "400",
+        "states": {
+          "default": {
+            "color": "rgb(0, 0, 0)",
+            "textDecoration": "none"
+          },
+          "hover": {
+            "textDecoration": "none",
+            "color": "rgb(56, 96, 190)"
+          }
+        }
+      },
+      {
+        "color": "rgb(110, 110, 110)",
+        "textDecoration": "none",
+        "fontWeight": "400",
+        "states": {
+          "default": {
+            "color": "rgb(110, 110, 110)",
+            "textDecoration": "none"
+          },
+          "hover": {
+            "textDecoration": "none",
+            "color": "rgb(56, 96, 190)"
+          }
+        }
+      }
+    ],
+    "badges": {
+      "all": [],
+      "byVariant": {
+        "error": [],
+        "warning": [],
+        "success": [],
+        "info": [],
+        "neutral": []
+      }
+    }
+  },
+  "breakpoints": [
+    {
+      "px": "320px"
+    },
+    {
+      "px": "400px"
+    },
+    {
+      "px": "425px"
+    },
+    {
+      "px": "426px"
+    },
+    {
+      "px": "476px"
+    },
+    {
+      "px": "480px"
+    },
+    {
+      "px": "500px"
+    },
+    {
+      "px": "530px"
+    },
+    {
+      "px": "550px"
+    },
+    {
+      "px": "600px"
+    },
+    {
+      "px": "650px"
+    },
+    {
+      "px": "767px"
+    },
+    {
+      "px": "768px"
+    },
+    {
+      "px": "800px"
+    },
+    {
+      "px": "834px"
+    },
+    {
+      "px": "896px"
+    },
+    {
+      "px": "1023px"
+    },
+    {
+      "px": "1024px"
+    },
+    {
+      "px": "1200px"
+    },
+    {
+      "px": "1365px"
+    },
+    {
+      "px": "1366px"
+    },
+    {
+      "px": "1400px"
+    },
+    {
+      "px": "1600px"
+    }
+  ],
+  "iconSystem": [
+    {
+      "name": "SVG Icons",
+      "type": "svg"
+    }
+  ],
+  "frameworks": [
+    {
+      "name": "Element Plus/UI",
+      "confidence": "high",
+      "evidence": "163 el- components"
+    }
+  ]
+}

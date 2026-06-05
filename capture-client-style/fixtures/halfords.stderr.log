@@ -1,0 +1,47 @@
+- Starting extraction...
+  ✓ Page loaded
+- Waiting for body content to render...
+  ✓ Body content rendered
+- Waiting for SPA hydration...
+  ✓ Hydration complete (8s)
+- Waiting for main content...
+  ! Main content selector timeout (continuing)
+- Scrolling page to trigger lazy content...
+  ✓ Full page scrolled (lazy content triggered)
+- Dismissing cookie consent banners...
+  ✓ Cookie banner dismissed (button[id*="accept"])
+- Final content stabilization...
+  ✓ Page fully loaded and stable
+- Validating page content...
+  ✓ Content validated: 322273 chars
+
+  Extracting design tokens...
+
+- Analyzing design system (17 parallel tasks)...
+  ✓ Manifest: theme: #ed1c24, bg: #ffffff, name: "Halfords"
+  ✓ Colors: 10 found
+  ✓ Typography: 41 styles
+  ✓ Spacing: 20 values
+  ✓ Border radius: 21 values
+  ✓ Borders: 24 combinations
+  ✓ Shadows: 11 found
+  ✓ Buttons: 4 variants
+  ✓ Inputs: found
+  ✓ Links: 5 styles
+  ✓ Breakpoints: 23 detected
+  ✓ Icon systems: 1 detected
+  ✓ Frameworks: 1 detected
+  · Gradients: 0 found
+  ✓ Motion: 2 durations, 2 easings
+
+- Extracting hover/focus state colors...
+  ✓ Hover/focus: 14 state colors found
+
+✓ Brand extraction complete!
+
+! 1 timeout(s) occurred during extraction:
+  • Main content selector
+
+💡 Tip: Try running with --slow flag for more reliable results on slow-loading sites
+
+✨ Analysis summary: 10 colors, 41 text styles, 23 breakpoints.
