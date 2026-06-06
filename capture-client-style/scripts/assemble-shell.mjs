@@ -184,9 +184,9 @@ export function loadPackAssets(packDir) {
 // ---------------------------------------------------------------------------
 
 function main(argv) {
-  const inputPath = argv[2] ?? join(HERE, "..", "fixtures", "halfords.raw.json");
+  const inputPath = argv[2] ?? join(HERE, "..", "fixtures", "example.raw.json");
   const outFile = argv[3] ?? join(process.cwd(), "shell.html");
-  const clientName = argv[4] ?? "Halfords";
+  const clientName = argv[4] ?? "Example";
 
   const raw = JSON.parse(readFileSync(inputPath, "utf8"));
   const tokensCss = generateTokensCss(raw);

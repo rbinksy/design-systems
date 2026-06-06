@@ -17,11 +17,11 @@ import {
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FIXTURES = join(HERE, "..", "..", "fixtures");
 
-const halfords = JSON.parse(
-  readFileSync(join(FIXTURES, "halfords.raw.json"), "utf8"),
+const example = JSON.parse(
+  readFileSync(join(FIXTURES, "example.raw.json"), "utf8"),
 );
-const halfordsStderr = readFileSync(
-  join(FIXTURES, "halfords.stderr.log"),
+const exampleStderr = readFileSync(
+  join(FIXTURES, "example.stderr.log"),
   "utf8",
 );
 
@@ -35,23 +35,23 @@ test("normalizeColor converts rgb() and short hex to #rrggbb", () => {
 });
 
 test("--color-primary resolves to brand red from manifest.themeColor, not the semantic green", () => {
-  const roles = resolveColorRoles(halfords);
+  const roles = resolveColorRoles(example);
   assert.equal(roles["--color-primary"], "#ed1c24");
   // Guard against regressing to colors.semantic.primary (rgb(25,137,0) -> #198900).
   assert.notEqual(roles["--color-primary"], "#198900");
 });
 
 test("--color-background comes from manifest.backgroundColor", () => {
-  const roles = resolveColorRoles(halfords);
+  const roles = resolveColorRoles(example);
   assert.equal(roles["--color-background"], "#ffffff");
 });
 
 test("font roles derive AktivGrotesk from typography.styles[] and apply the font-policy substitute stack", () => {
   // Top-level font fields are undefined on Halfords.
-  assert.equal(halfords.typography.headingFont, undefined);
-  assert.equal(halfords.typography.bodyFont, undefined);
+  assert.equal(example.typography.headingFont, undefined);
+  assert.equal(example.typography.bodyFont, undefined);
 
-  const fonts = resolveFontRoles(halfords);
+  const fonts = resolveFontRoles(example);
   assert.ok(fonts["--font-body"], "expected --font-body");
   assert.ok(fonts["--font-heading"], "expected --font-heading");
   // The family is derived from typography.styles[] (real family first)…
@@ -68,7 +68,7 @@ test("font roles derive AktivGrotesk from typography.styles[] and apply the font
 });
 
 test('the dark #242424 "Load more" button classifies as secondary, not primary', () => {
-  const loadMore = halfords.components.buttons.find((b) => b.text === "Load more");
+  const loadMore = example.components.buttons.find((b) => b.text === "Load more");
   assert.ok(loadMore, "fixture should contain a Load more button");
   const brandColors = new Set(["#ed1c24"]);
   const variant = classifyButtonVariant(loadMore, { brandColors });
@@ -76,7 +76,7 @@ test('the dark #242424 "Load more" button classifies as secondary, not primary',
 });
 
 test('the brand-colored "Add to Basket" button (green, matches no brand set) does not become secondary', () => {
-  const addToBasket = halfords.components.buttons.find(
+  const addToBasket = example.components.buttons.find(
     (b) => b.text === "Add to Basket",
   );
   // With the brand set = themeColor red, the green button is neither brand-match
@@ -88,7 +88,7 @@ test('the brand-colored "Add to Basket" button (green, matches no brand set) doe
 });
 
 test("generateComponentsCss skips empty badges and flattens inputs to .input + .input--search", () => {
-  const css = generateComponentsCss(halfords);
+  const css = generateComponentsCss(example);
   // badges.all is empty -> no .badge rules at all.
   assert.ok(!/\.badge\b/.test(css), "should not emit any .badge rules");
   // text input with specificType search -> .input--search.
@@ -101,12 +101,12 @@ test("generateComponentsCss skips empty badges and flattens inputs to .input + .
 });
 
 test("generateComponentsCss maps focus state to :focus-visible for the search input", () => {
-  const css = generateComponentsCss(halfords);
+  const css = generateComponentsCss(example);
   assert.match(css, /\.input--search:focus-visible\s*\{/);
 });
 
 test("generateTokensCss emits --color-primary brand red and palette + scale vars", () => {
-  const css = generateTokensCss(halfords);
+  const css = generateTokensCss(example);
   assert.match(css, /--color-primary:\s*#ed1c24;/);
   assert.match(css, /--font-body:/);
   assert.match(css, /--space-1:/);
@@ -117,7 +117,7 @@ test("generateTokensCss emits --color-primary brand red and palette + scale vars
 });
 
 test("scale vars drop low-confidence / count-1 noise", () => {
-  const css = generateTokensCss(halfords);
+  const css = generateTokensCss(example);
   // The one-off low-confidence radius `0px 0px 12px 12px` (count 1) must be gone.
   assert.ok(
     !/--radius-\d+:\s*0px 0px 12px 12px;/.test(css),
@@ -129,10 +129,10 @@ test("scale vars drop low-confidence / count-1 noise", () => {
   assert.match(css, /--radius-\d+:\s*4px;/);
 });
 
-test("detectThinOutput returns thin:false for the rich Halfords fixture (timeout is a soft signal)", () => {
-  const result = detectThinOutput(halfords, {
+test("detectThinOutput returns thin:false for the rich example fixture (timeout is a soft signal)", () => {
+  const result = detectThinOutput(example, {
     exitCode: 0,
-    stderr: halfordsStderr,
+    stderr: exampleStderr,
   });
   assert.equal(result.thin, false);
   // But the real timeout soft-signal from stderr is still surfaced as a reason.
@@ -158,7 +158,7 @@ test("detectThinOutput returns thin:true with reasons for a sparse synthetic inp
 });
 
 test("detectThinOutput flags non-zero exit code as thin", () => {
-  const result = detectThinOutput(halfords, { exitCode: 1, stderr: "" });
+  const result = detectThinOutput(example, { exitCode: 1, stderr: "" });
   assert.equal(result.thin, true);
   assert.ok(result.reasons.some((r) => /exited with code 1/.test(r)));
 });
@@ -172,13 +172,13 @@ const thin = JSON.parse(
   readFileSync(join(FIXTURES, "thin.raw.json"), "utf8"),
 );
 
-test("thin.raw.json fixture trips detectThinOutput (thin:true) while halfords.raw.json does not", () => {
+test("thin.raw.json fixture trips detectThinOutput (thin:true) while example.raw.json does not", () => {
   const thinResult = detectThinOutput(thin, { exitCode: 0, stderr: "" });
   assert.equal(thinResult.thin, true, "thin.raw.json must be detected as thin");
 
-  // Confirm halfords still passes even with its real stderr timeout signal.
-  const richResult = detectThinOutput(halfords, { exitCode: 0, stderr: halfordsStderr });
-  assert.equal(richResult.thin, false, "halfords.raw.json must not be detected as thin");
+  // Confirm example still passes even with its real stderr timeout signal.
+  const richResult = detectThinOutput(example, { exitCode: 0, stderr: exampleStderr });
+  assert.equal(richResult.thin, false, "example.raw.json must not be detected as thin");
 });
 
 test("detectThinOutput: palette < 3 is a thin trigger", () => {
@@ -287,7 +287,7 @@ test("detectThinOutput: missing favicons is a thin trigger", () => {
 
 test("detectThinOutput: timeout soft-signal alone does NOT flip thin to true", () => {
   // A structurally-rich raw.json + only the timeout stderr should stay thin:false.
-  const result = detectThinOutput(halfords, {
+  const result = detectThinOutput(example, {
     exitCode: 0,
     stderr: "1 timeout(s) occurred during extraction: • Main content selector",
   });
@@ -299,7 +299,7 @@ test("detectThinOutput: timeout soft-signal alone does NOT flip thin to true", (
 });
 
 test("detectThinOutput: exit code != 0 produces the expected reason message", () => {
-  const result = detectThinOutput(halfords, { exitCode: 2, stderr: "" });
+  const result = detectThinOutput(example, { exitCode: 2, stderr: "" });
   assert.equal(result.thin, true);
   assert.ok(
     result.reasons.some((r) => /dembrandt exited with code 2/.test(r)),

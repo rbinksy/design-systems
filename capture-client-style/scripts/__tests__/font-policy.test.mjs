@@ -15,8 +15,8 @@ import {
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FIXTURES = join(HERE, "..", "..", "fixtures");
 
-const halfords = JSON.parse(
-  readFileSync(join(FIXTURES, "halfords.raw.json"), "utf8"),
+const example = JSON.parse(
+  readFileSync(join(FIXTURES, "example.raw.json"), "utf8"),
 );
 
 // ---------------------------------------------------------------------------
@@ -28,7 +28,7 @@ test("normalizeFamilyName strips extensions, weight suffixes, and CamelCase", ()
 });
 
 test("AktivGrotesk classifies commercial with no embed and an Inter-led stack", () => {
-  const sources = halfords.typography.sources;
+  const sources = example.typography.sources;
   // Sanity-check the fixture shape this test depends on.
   assert.deepEqual(sources.googleFonts, []);
   assert.ok(!sources.googleFonts.includes("AktivGrotesk"));

@@ -27,8 +27,8 @@ import {
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FIXTURES = join(HERE, "..", "..", "fixtures");
 
-const halfords = JSON.parse(
-  readFileSync(join(FIXTURES, "halfords.raw.json"), "utf8"),
+const example = JSON.parse(
+  readFileSync(join(FIXTURES, "example.raw.json"), "utf8"),
 );
 
 function withTempDir(fn) {
@@ -40,11 +40,11 @@ function withTempDir(fn) {
   }
 }
 
-function buildHalfordsShell(extra = {}) {
+function buildExampleShell(extra = {}) {
   return assembleShell({
-    clientName: "Halfords",
-    tokensCss: generateTokensCss(halfords),
-    componentsCss: generateComponentsCss(halfords),
+    clientName: "Example",
+    tokensCss: generateTokensCss(example),
+    componentsCss: generateComponentsCss(example),
     ...extra,
   });
 }
@@ -105,7 +105,7 @@ test("checkSizeBudget flags over the ~5MB ceiling", () => {
 // ---------------------------------------------------------------------------
 
 test("assertShellSelfSufficient passes for an assembled shell", () => {
-  const { ok, problems } = assertShellSelfSufficient(buildHalfordsShell());
+  const { ok, problems } = assertShellSelfSufficient(buildExampleShell());
   assert.equal(ok, true, problems.join("; "));
 });
 
@@ -124,8 +124,8 @@ test("assertShellSelfSufficient fails when the shell links out to tokens.css", (
 // ---------------------------------------------------------------------------
 
 test("renderHowToUse substitutes the client name and carries the slot contract", () => {
-  const md = renderHowToUse("Halfords");
-  assert.match(md, /Halfords/);
+  const md = renderHowToUse("Example");
+  assert.match(md, /Example/);
   assert.ok(!md.includes("{{CLIENT_NAME}}"), "no unreplaced template token");
   assert.match(md, /#prototype-slot/);
   assert.match(md, /Internal demo only/i);
@@ -137,10 +137,10 @@ test("renderHowToUse substitutes the client name and carries the slot contract",
 // ---------------------------------------------------------------------------
 
 function seedPack(dir, { shell, withAssets = true, withImage = true } = {}) {
-  writeFileSync(join(dir, "raw.json"), JSON.stringify(halfords));
-  writeFileSync(join(dir, "tokens.css"), generateTokensCss(halfords));
-  writeFileSync(join(dir, "components.css"), generateComponentsCss(halfords));
-  writeFileSync(join(dir, "shell.html"), shell ?? buildHalfordsShell());
+  writeFileSync(join(dir, "raw.json"), JSON.stringify(example));
+  writeFileSync(join(dir, "tokens.css"), generateTokensCss(example));
+  writeFileSync(join(dir, "components.css"), generateComponentsCss(example));
+  writeFileSync(join(dir, "shell.html"), shell ?? buildExampleShell());
   if (withImage) writeFileSync(join(dir, "reference.png"), Buffer.from([0x89, 0x50]));
   if (withAssets) {
     mkdirSync(join(dir, "assets"), { recursive: true });
@@ -155,7 +155,7 @@ test("packageClient writes every required file into clients/<slug>/", () => {
       seedPack(pack);
       const result = packageClient({
         packDir: pack,
-        clientName: "Halfords",
+        clientName: "Example",
         clientsRoot: root,
       });
 
@@ -193,7 +193,7 @@ test("packaged shell inlines (does not link) tokens/components and keeps an empt
       seedPack(pack);
       const { clientDir } = packageClient({
         packDir: pack,
-        clientName: "Halfords",
+        clientName: "Example",
         clientsRoot: root,
       });
       const shell = readFileSync(join(clientDir, "shell.html"), "utf8");
@@ -217,12 +217,12 @@ test("packageClient reports the shell size within the budget", () => {
       seedPack(pack);
       const { shellBytes, budget } = packageClient({
         packDir: pack,
-        clientName: "Halfords",
+        clientName: "Example",
         clientsRoot: root,
       });
       assert.ok(shellBytes > 0);
       assert.equal(budget.overCeiling, false);
-      // The fixture-driven Halfords shell is comfortably under the 2 MB target.
+      // The fixture-driven shell is comfortably under the 2 MB target.
       assert.equal(budget.ok, true);
     });
   });
@@ -236,7 +236,7 @@ test("packageClient refuses a shell that is not self-sufficient", () => {
         "</head><body></body></html>";
       seedPack(pack, { shell: bad });
       assert.throws(
-        () => packageClient({ packDir: pack, clientName: "Halfords", clientsRoot: root }),
+        () => packageClient({ packDir: pack, clientName: "Example", clientsRoot: root }),
         /not self-sufficient/,
       );
     });
@@ -247,13 +247,13 @@ test("packageClient refuses a shell over the size ceiling", () => {
   withTempDir((root) => {
     withTempDir((pack) => {
       // A self-sufficient shell padded past the 5 MB ceiling with an inline comment.
-      const padded = buildHalfordsShell().replace(
+      const padded = buildExampleShell().replace(
         "</style>",
         "/*" + "x".repeat(SIZE_CEILING + 1) + "*/</style>",
       );
       seedPack(pack, { shell: padded });
       assert.throws(
-        () => packageClient({ packDir: pack, clientName: "Halfords", clientsRoot: root }),
+        () => packageClient({ packDir: pack, clientName: "Example", clientsRoot: root }),
         /ceiling/,
       );
     });

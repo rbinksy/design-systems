@@ -13,7 +13,7 @@ import {
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FIXTURES = join(HERE, "..", "..", "fixtures");
 
-const halfordsRaw = readFileSync(join(FIXTURES, "halfords.raw.json"), "utf8");
+const exampleRaw = readFileSync(join(FIXTURES, "example.raw.json"), "utf8");
 
 function makePack(rawJson, { withReference = true } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "ccs-pack-"));
@@ -22,15 +22,15 @@ function makePack(rawJson, { withReference = true } = {}) {
   return dir;
 }
 
-test("the real Halfords fixture carries all 20 expected top-level keys", () => {
-  const raw = JSON.parse(halfordsRaw);
+test("the real example fixture carries all 20 expected top-level keys", () => {
+  const raw = JSON.parse(exampleRaw);
   const missing = EXPECTED_TOP_LEVEL_KEYS.filter((k) => !(k in raw));
   assert.deepEqual(missing, []);
   assert.equal(EXPECTED_TOP_LEVEL_KEYS.length, 20);
 });
 
 test("checkExtraction passes for a complete pack (raw.json + reference.png)", () => {
-  const dir = makePack(halfordsRaw, { withReference: true });
+  const dir = makePack(exampleRaw, { withReference: true });
   try {
     const { ok, problems } = checkExtraction(dir);
     assert.equal(ok, true, problems.join("; "));
@@ -40,7 +40,7 @@ test("checkExtraction passes for a complete pack (raw.json + reference.png)", ()
 });
 
 test("checkExtraction fails when reference.png is missing", () => {
-  const dir = makePack(halfordsRaw, { withReference: false });
+  const dir = makePack(exampleRaw, { withReference: false });
   try {
     const { ok, problems } = checkExtraction(dir);
     assert.equal(ok, false);
